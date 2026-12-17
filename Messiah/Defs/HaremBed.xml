@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BasicBedBase">
+    <defName>VM_HaremBed</defName>
+    <label>pentadeca royal bed</label>
+    <description>An enormous gold-trimmed royal bed built for a whole household. Very comfy and beautiful, a work of art in itself. Fits fifteen.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/VM_HaremBed/VM_HaremBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(15.2,2.05)</drawSize>
+      <damageData>
+        <rect>(0,0.05,15,1.95)</rect>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+      <WorkToBuild>300000</WorkToBuild>
+      <Mass>400</Mass>
+      <Beauty>400</Beauty>
+      <BedRestEffectiveness>1.05</BedRestEffectiveness>
+      <Comfort>0.90</Comfort>
+    </statBases>
+    <size>(15,2)</size>
+    <costStuffCount>750</costStuffCount>
+    <costList>
+      <Gold>100</Gold>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <leaveResourcesWhenKilled>True</leaveResourcesWhenKilled>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <building>
+      <paintable>true</paintable>
+    </building>
+  </ThingDef>
+</Defs>

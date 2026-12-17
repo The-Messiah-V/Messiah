@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>VM_TakenByMessiah</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>100</stackLimit>
+    <stackedEffectMultiplier>0.4</stackedEffectMultiplier>
+    <stages><li><label>taken by the Messiah</label><description>The Messiah took me. It was not my choice, but it was the Messiah's will.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_FirstTimeMessiah</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>gave my first time to the Messiah</label><description>My first time was with the Messiah. I will never forget it.</description><baseMoodEffect>30</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_FilledByMessiah</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.1</stackedEffectMultiplier>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages><li><label>the Messiah filled me</label><description>The Messiah finished inside me. I carry the divine within.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_LayWithMessiah</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>lay with the Messiah</label><description>Nothing about it was ordinary. I lay with the Messiah.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_ConceivedMessiahChild</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>conceived the Messiah's child</label><description>I am carrying the Messiah's child. I have been chosen.</description><baseMoodEffect>30</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_CarryingMessiahChild</defName>
+    <workerClass>MessiahGene.ThoughtWorker_CarryingMessiahChild</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages><li><label>carrying the Messiah's child</label><description>The Messiah's child grows inside me.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_BoreMessiahChild</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>bore the Messiah's child</label><description>I brought the Messiah's child into the world. The faith will live on through them.</description><baseMoodEffect>30</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_LostMessiahChild</defName>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>lost the Messiah's child</label><description>I lost the Messiah's child. I have failed the Messiah.</description><baseMoodEffect>-20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_TurnedAwayByMessiah</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>5</stackLimitForSameOtherPawn>
+    <stages><li><label>turned away by the Messiah</label><description>I offered myself to the Messiah and was refused.</description><baseOpinionOffset>-5</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_HadToTurnAway</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>5</stackLimit>
+    <stages><li><label>had to turn away {0}</label><description>A follower came to me wanting to lie with me, and I sent them away.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+</Defs>

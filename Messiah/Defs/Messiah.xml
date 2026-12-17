@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneDef>
+    <defName>VM_Messiah</defName>
+    <label>messiah</label>
+    <description>Carriers of this gene radiate an uncanny calm. Anyone who spends time near them feels uplifted, people in the grip of a mental break may come back to their senses in their presence, and every pleasant exchange with them deepens others' affection.</description>
+    <iconPath>Genes/VM_Messiah</iconPath>
+    <displayCategory>Miscellaneous</displayCategory>
+    <biostatCpx>4</biostatCpx>
+    <biostatMet>-3</biostatMet>
+    <customEffectDescriptions>
+      <li>Nearby followers of the same faith: +5 mood while near.</li>
+      <li>Can talk a pawn down from a mental break (right click them, once a day per pawn). Catfights between spouses can't be stopped.</li>
+      <li>Good interactions raise others' opinion of the carrier.</li>
+      <li>Lovin' with the carrier uplifts followers of the same ideoligion and may convert others.</li>
+      <li>Followers of the carrier's faith build devotion (Follower, Devotee, Disciple, Zealot).</li>
+      <li>Only one Messiah lives at a time; other carriers stay dormant until he dies.</li>
+    </customEffectDescriptions>
+  </GeneDef>
+
+  <ThoughtDef>
+    <defName>VM_BlessedPresence</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>in the messiah's presence</label>
+        <description>Being near them makes everything feel like it will be alright.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_MessiahKindness</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>10</stackLimit>
+    <stackedEffectMultiplier>1</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>graced by the messiah</label>
+        <baseOpinionOffset>3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_MessiahUnion</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>union with the messiah</label>
+        <description>I was with the one our faith reveres. I feel chosen.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_MessiahUnionOpinion</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.9</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>shared a bed with the messiah</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>VM_TraumaBond</defName>
+    <hediffClass>MessiahGene.Hediff_TraumaBond</hediffClass>
+    <label>trauma bond</label>
+    <description>This person has bonded to the one who broke them.\n\n+6 mood when within 15 tiles of them.</description>
+    <defaultLabelColor>(0.85, 0.6, 0.8)</defaultLabelColor>
+    <isBad>false</isBad>
+    <makesSickThought>false</makesSickThought>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <label>bonded</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>VM_TraumaBondNear</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>near my bonded one</label>
+        <description>Being close to them makes me feel safe, even though I know I shouldn't.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_TraumaBondMissing</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.25</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>missing my bonded one</label>
+        <description>They've been gone too long. I feel lost without them.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_TraumaBondGrief</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my bonded one died</label>
+        <description>The one I was bound to is gone. I don't know who I am without them.</description>
+        <baseMoodEffect>-15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_TraumaBondDevoted</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>truly devoted</label>
+        <baseOpinionOffset>25</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

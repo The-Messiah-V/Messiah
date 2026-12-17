@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= The Chalice ================= -->
+  <ThingDef>
+    <defName>VM_Chalice</defName>
+    <label>Chalice of the Messiah</label>
+    <description>An ancient golden chalice, its rim worn smooth by hands long turned to dust. The wine inside never dries.\n\nLegend holds that whoever drinks from it is anointed as the Messiah, the living god of their faith.\n\nOnly one Messiah may live at a time. While a Messiah lives, the Chalice is a sacred relic and will not answer. When the Messiah is dead and no heir has awakened, the faith's leader may drink. If the faith has no leader, any adult believer may drink.\n\nThose who witness the anointing are filled with devotion.\n\nThe Chalice cannot be damaged or destroyed. If it is taken from you, it can be tracked down and reclaimed.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Item/VM_Chalice</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.65,0.65)</drawSize>
+    </graphicData>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <alwaysHaulable>true</alwaysHaulable>
+    <rotatable>false</rotatable>
+    <pathCost>14</pathCost>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <techLevel>Archotech</techLevel>
+    <thingCategories>
+      <li>Artifacts</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>3000</MarketValue>
+      <Mass>1.5</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>25</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Drink from the chalice</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>MessiahGene.CompUseEffect_DrinkChalice</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ================= Abilities ================= -->
+  <AbilityDef>
+    <defName>VM_OrdainProphet</defName>
+    <label>ordain prophet</label>
+    <description>Send a Disciple or Zealot out into the world to spread the faith. They will be gone for about 15 days, visiting the nearest factions. Factions that listen will have some of their new people born or recruited into the faith. Bigoted factions may reject the preaching and think less of you. There is a small chance the prophet never returns.</description>
+    <iconPath>UI/Abilities/VM_OrdainProphet</iconPath>
+    <jobDef>CastAbilityOnThingMelee</jobDef>
+    <cooldownTicksRange>1800000</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+    <showWhenDrafted>false</showWhenDrafted>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <showPsycastEffects>False</showPsycastEffects>
+    <comps>
+      <li Class="MessiahGene.CompProperties_OrdainProphet" />
+    </comps>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <drawAimPie>False</drawAimPie>
+      <range>-1</range>
+      <warmupTime>3.0</warmupTime>
+      <targetParams>
+        <canTargetBuildings>False</canTargetBuildings>
+        <canTargetAnimals>False</canTargetAnimals>
+        <canTargetMechs>False</canTargetMechs>
+        <canTargetSelf>False</canTargetSelf>
+        <neverTargetHostileFaction>True</neverTargetHostileFaction>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>VM_ThirdDay</defName>
+    <label>the third day</label>
+    <description>Give your life for the Messiah. On the third day after this sacrifice, the Messiah will rise from the dead, as long as the body is kept safe.\n\nEvery Zealot can make this sacrifice, so the Messiah can rise as many times as there are Zealots willing to die.</description>
+    <iconPath>UI/Abilities/VM_ThirdDay</iconPath>
+    <targetRequired>false</targetRequired>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <showPsycastEffects>False</showPsycastEffects>
+    <confirmationDialogText>This colonist will die so that the Messiah may rise on the third day. Are you sure?</confirmationDialogText>
+    <verbProperties>
+      <range>0</range>
+      <warmupTime>15.0</warmupTime>
+      <drawAimPie>False</drawAimPie>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_ThirdDay" />
+    </comps>
+  </AbilityDef>
+
+  <ThoughtDef>
+    <defName>VM_HeHasRisen</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li><label>witnessed a miracle</label><description>I saw it with my own eyes. The Messiah is truly divine.</description><baseMoodEffect>10</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ================= Sites ================= -->
+  <SitePartDef>
+    <defName>VM_ChaliceTemple</defName>
+    <label>chalice temple</label>
+    <description>A stone temple held by the Horax cult. The Chalice of the Messiah rests inside, guarded by the Chalice Warden.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <approachOrderString>Raid {0}</approachOrderString>
+    <approachingReportString>Raiding {0}.</approachingReportString>
+    <arrivedLetter>The Horax cult guards the temple. The Chalice Warden waits inside.</arrivedLetter>
+    <arrivedLetterDef>ThreatBig</arrivedLetterDef>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>VM_ChaliceStash</defName>
+    <label>Chalice of the Messiah</label>
+    <description>The Chalice of the Messiah is kept here.</description>
+    <workerClass>SitePartWorker</workerClass>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>VM_ChaliceTemple</defName>
+    <linkWithSite>VM_ChaliceTemple</linkWithSite>
+    <order>400</order>
+    <genStep Class="MessiahGene.GenStep_ChaliceTemple" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>VM_ChaliceStash</defName>
+    <linkWithSite>VM_ChaliceStash</linkWithSite>
+    <order>460</order>
+    <genStep Class="MessiahGene.GenStep_ChaliceStash" />
+  </GenStepDef>
+
+  <!-- ================= Quests ================= -->
+  <QuestScriptDef>
+    <defName>VM_Quest_ChaliceTemple</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Whispers of the Chalice</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->A half-starved pilgrim staggered into the colony at dusk, clutching a strip of cloth stained with old wine. Before the fever took his voice, he spoke of a stone temple in the wilds where hooded figures chant to something that is not there, and of a golden cup set upon their altar.\n\n"They do not drink from it," he whispered. "They are afraid to. But they will not let anyone else near it. The one who guards it does not sleep, and does not stay dead."\n\nYour people know the old stories. Whoever drinks from the Chalice of the Messiah is reborn as the living god of their faith.\n\nThe temple is marked on your map. It will wait for you.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="MessiahGene.QuestNode_Root_ChaliceTemple" />
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>VM_Quest_ChaliceCamp</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->The Chalice Is Found</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->A trader passing through spoke too freely over a shared meal. [holderFaction_name] have something they guard more closely than their own leaders: a golden chalice, older than any of their banners, kept under watch at a camp near one of their settlements.\n\nThey do not know what it is. They only know that men will pay, and fight, for it.\n\nYour faithful know exactly what it is: the Chalice of the Messiah. It must not stay in unbelieving hands.\n\nThe camp is marked on your map. They are not going anywhere.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="MessiahGene.QuestNode_Root_ChaliceCamp" />
+  </QuestScriptDef>
+
+  <QuestScriptDef>
+    <defName>VM_Quest_ChaliceSettlement</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <randomlySelectable>false</randomlySelectable>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>4</defaultChallengeRating>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->The Chalice Is Stolen</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->The Chalice of the Messiah is gone, carried off by [holderFaction_name]. Scouts followed the trail to [settlement_label], where it now sits behind their walls.\n\nThe faithful are restless. Every day the Chalice sits among strangers is a day their faith is mocked.\n\nThe settlement is marked on your map.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="MessiahGene.QuestNode_Root_ChaliceSettlement" />
+  </QuestScriptDef>
+
+</Defs>

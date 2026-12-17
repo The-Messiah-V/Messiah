@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= Harem ================= -->
+  <TraitDef>
+    <defName>VM_Possessive</defName>
+    <commonality>0.4</commonality>
+    <conflictingTraits><li>VM_Sharing</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>possessive</label>
+        <description>{PAWN_nameDef} wants the Messiah all to {PAWN_objective}self. Sharing the Messiah with other spouses still stings, catfights come twice as easily and don't need a reason, but every time with the Messiah counts for half again as much devotion.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_Sharing</defName>
+    <commonality>0.4</commonality>
+    <conflictingTraits><li>VM_Possessive</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>sharing</label>
+        <description>{PAWN_nameDef} loves a full household. As a spouse of the Messiah {PAWN_pronoun} never gets into catfights, feels a little better for every other spouse in the household, and gets the Favored Consort's devotion bonus no matter how far away the Consort is.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_GoldDigger</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>gold digger</label>
+        <description>{PAWN_nameDef} is in it for the money. {PAWN_possessive} opinion of the Messiah rises and falls with how rich the colony is, {PAWN_pronoun} loves being the Favored Consort, and if the colony gets poor {PAWN_pronoun} will divorce the Messiah and walk away.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_Homewrecker</defName>
+    <commonality>0.3</commonality>
+    <degreeDatas>
+      <li>
+        <label>homewrecker</label>
+        <description>{PAWN_nameDef} wants a place in the Messiah's household and doesn't care who gets hurt. Being left out hurts twice as much, and every so often {PAWN_pronoun} talks {PAWN_possessive} own way into marrying the Messiah, leaving any spouse {PAWN_pronoun} had.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= Faith ================= -->
+  <TraitDef>
+    <defName>VM_MessianicFaith</defName>
+    <commonality>0.4</commonality>
+    <conflictingTraits><li>VM_Heretic</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>messianic faith</label>
+        <description>{PAWN_nameDef} believes in the Messiah with everything {PAWN_pronoun} has. Devotion builds half again as fast, never fades from being away, and once {PAWN_pronoun} follows the Messiah's faith nobody can talk {PAWN_objective} out of it.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_Heretic</defName>
+    <commonality>0.2</commonality>
+    <conflictingTraits><li>VM_MessianicFaith</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>heretic</label>
+        <description>{PAWN_nameDef} doesn't trust any faith, and trusts the Messiah least of all. Every attempt to convert {PAWN_objective} works half as well, and lying with the Messiah never shakes {PAWN_possessive} beliefs at all. {PAWN_pronoun} dislikes faith leaders and moral guides of every faith and despises the Messiah. Half of the good feelings {PAWN_possessive} own faith would give {PAWN_objective} never land, and sitting through a ritual often just annoys {PAWN_objective}. {PAWN_pronoun} enjoys seeing the Messiah brought down and celebrates if the Messiah dies for good. As a slave of a Harem faith {PAWN_pronoun} works slower out of spite.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_ChosenVessel</defName>
+    <commonality>0</commonality>
+    <commonalityFemale>0.4</commonalityFemale>
+    <degreeDatas>
+      <li>
+        <label>chosen vessel</label>
+        <description>{PAWN_nameDef} was made to carry the Messiah's children. Any child {PAWN_pronoun} has with the Messiah is always born with the Messiah gene as a possible heir, and {PAWN_pronoun} is happier for as long as {PAWN_pronoun} carries one.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_LivingSacrifice</defName>
+    <commonality>0.3</commonality>
+    <degreeDatas>
+      <li>
+        <label>living sacrifice</label>
+        <description>{PAWN_nameDef} would die for the Messiah and means it. {PAWN_pronoun} can give {PAWN_possessive} life on the Third Day even without being a Zealot, and getting hurt fighting near the Messiah makes {PAWN_objective} feel proud instead of afraid.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= Sexual ================= -->
+  <TraitDef>
+    <defName>VM_Yielding</defName>
+    <commonality>0.4</commonality>
+    <conflictingTraits><li>VM_Dominant</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>yielding</label>
+        <degree>1</degree>
+        <description>{PAWN_nameDef} gives in to the Messiah. Being taken by the Messiah feels like a blessing to {PAWN_objective}, even outside the faith, and counts as willing.</description>
+      </li>
+      <li>
+        <label>utterly yielding</label>
+        <degree>2</degree>
+        <description>{PAWN_nameDef} gives in to the Messiah completely. Being taken by the Messiah feels like a blessing to {PAWN_objective}, even outside the faith, and counts as willing. Being with the Messiah also wears down {PAWN_possessive} old faith half again as fast.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_Dominant</defName>
+    <commonality>0.4</commonality>
+    <conflictingTraits><li>VM_Yielding</li></conflictingTraits>
+    <degreeDatas>
+      <li>
+        <label>dominant</label>
+        <description>{PAWN_nameDef} doesn't beg for anything. {PAWN_pronoun} will never go ask the Messiah for sex, but when they do get together willingly it is a quarter more satisfying for {PAWN_objective}.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_Ravenous</defName>
+    <commonality>0.4</commonality>
+    <degreeDatas>
+      <li>
+        <label>ravenous for the Messiah</label>
+        <description>{PAWN_nameDef} can't get enough of the Messiah. {PAWN_pronoun} asks for sex twice as often, feels neglected any day without it, and gets half again as much devotion every time.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_CravesSeed</defName>
+    <commonality>0</commonality>
+    <commonalityFemale>0.4</commonalityFemale>
+    <degreeDatas>
+      <li>
+        <label>craves the Messiah's seed</label>
+        <description>{PAWN_nameDef} wants to carry the Messiah's child more than anything. {PAWN_pronoun} is very happy while pregnant with one, and gets restless when it has been a long time without one.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= Messiah only (never rolled on regular pawns) ================= -->
+  <TraitDef>
+    <defName>VM_Radiant</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>radiant</label>
+        <description>{PAWN_nameDef}'s presence reaches farther than other Messiahs. Followers feel it from half again as far away, and the good feeling lasts twice as long.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_GoodShepherd</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>good shepherd</label>
+        <description>{PAWN_nameDef} keeps the flock together. Followers lose devotion at half the normal rate, whether from a bad mood, being away, or seeing the Messiah go down.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_SilverTongue</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>silver tongue</label>
+        <description>{PAWN_nameDef} always knows what to say. Kind words win twice the opinion and twice the devotion, and lying with {PAWN_objective} shakes other faiths a quarter faster.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_MiracleWorker</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>miracle worker</label>
+        <description>Minds clear around {PAWN_nameDef}. When {PAWN_pronoun} tries to talk someone down from a mental break, the chance is half again as high.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_Beloved</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>beloved</label>
+        <description>Everyone simply accepts {PAWN_nameDef}. {PAWN_possessive} spouses never get into catfights, and nobody resents being left out of the household.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_FertileBlessing</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>fertile blessing</label>
+        <description>{PAWN_nameDef} is unusually fertile, so partners are much more likely to conceive.</description>
+        <statOffsets>
+          <Fertility>0.5</Fertility>
+        </statOffsets>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_HealingTouch</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>healing touch</label>
+        <description>Wounds close under {PAWN_nameDef}'s hands. Whenever {PAWN_pronoun} tends someone, each wound tended has a chance to heal completely and each sickness has a chance to give instant immunity.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_BoundlessAppetite</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>boundless appetite</label>
+        <description>{PAWN_nameDef} never says no. {PAWN_pronoun} accepts every request for sex, but with that much going around, every spouse feels neglected on any day {PAWN_pronoun} doesn't get to them.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <TraitDef>
+    <defName>VM_JealousGod</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>jealous god</label>
+        <description>{PAWN_nameDef} will not share. A spouse who sleeps with anyone else loses devotion, and {PAWN_nameDef} thinks much less of them for a long time.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <!-- ================= Thoughts ================= -->
+  <ThoughtDef>
+    <defName>VM_HereticOpinion</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>MessiahGene.ThoughtWorker_HereticOpinion</workerClass>
+    <stages>
+      <li><label>false messiah</label><baseOpinionOffset>-25</baseOpinionOffset></li>
+      <li><label>preaching faith leader</label><baseOpinionOffset>-15</baseOpinionOffset></li>
+      <li><label>preachy moral guide</label><baseOpinionOffset>-10</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_HereticGloat</defName>
+    <workerClass>MessiahGene.ThoughtWorker_HereticGloat</workerClass>
+    <stages><li><label>the false messiah has fallen</label><description>The so called Messiah is lying in the dirt. Not so holy now.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_SatThroughRitual</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>sat through a ritual</label><description>All that chanting and posturing. What a waste of my time.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_FalseMessiahDead</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>the false messiah is dead</label><description>Dead and staying dead. So much for the living god.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_ChosenVesselJoy</defName>
+    <workerClass>MessiahGene.ThoughtWorker_ChosenVessel</workerClass>
+    <stages><li><label>chosen vessel</label><description>I carry the Messiah's heir. This is what I was made for.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_BledForTheMessiah</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>bled for the Messiah</label><description>I was hurt standing between the Messiah and the enemy. I would do it again.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_CravesSeedThought</defName>
+    <workerClass>MessiahGene.ThoughtWorker_CravesSeed</workerClass>
+    <stages>
+      <li><label>carrying what I craved</label><description>The Messiah's child is growing inside me. Finally.</description><baseMoodEffect>12</baseMoodEffect></li>
+      <li><label>longing for the Messiah's child</label><description>It has been too long. I want to carry the Messiah's child again.</description><baseMoodEffect>-6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_SharingHousehold</defName>
+    <workerClass>MessiahGene.ThoughtWorker_SharingHousehold</workerClass>
+    <stages>
+      <li><label>a growing household</label><description>I like having others in the household with me.</description><baseMoodEffect>1</baseMoodEffect></li>
+      <li><label>a growing household</label><description>I like having others in the household with me.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>a growing household</label><description>I like having others in the household with me.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>a growing household</label><description>I like having others in the household with me.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>a full household</label><description>The household is full of people I share it with. I love it.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_GoldDiggerOpinion</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>MessiahGene.ThoughtWorker_GoldDiggerOpinion</workerClass>
+    <stages>
+      <li><label>colony is poor</label><baseOpinionOffset>-15</baseOpinionOffset></li>
+      <li><label>colony is getting by</label><baseOpinionOffset>0</baseOpinionOffset></li>
+      <li><label>colony is wealthy</label><baseOpinionOffset>10</baseOpinionOffset></li>
+      <li><label>colony is rich</label><baseOpinionOffset>20</baseOpinionOffset></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_GoldDiggerConsort</defName>
+    <workerClass>MessiahGene.ThoughtWorker_GoldDiggerConsort</workerClass>
+    <stages><li><label>favored consort</label><description>I'm the favorite. Everything in this household is half mine.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_StrayedFromMe</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.9</stackedEffectMultiplier>
+    <stages><li><label>strayed from me</label><baseOpinionOffset>-30</baseOpinionOffset></li></stages>
+  </ThoughtDef>
+
+</Defs>

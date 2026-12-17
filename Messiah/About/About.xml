@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Messiah</name>
+  <author>Volomon</author>
+  <packageId>Volomon.MessiahGene</packageId>
+  <modVersion IgnoreIfNoMatchingField="true">1.2.5</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>rim.job.world</li>
+    <li>rjw.sexperience.ideology</li>
+    <li>rjw.menstruation</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>Volomon.Messiah</li>
+  </incompatibleWith>
+  <description>Adds the Messiah gene. One pawn becomes a living god for your colony's faith, and everything in the colony starts to revolve around them.
+
+Optional but recommended
+Ideology DLC for devotion, faith, prophets and the harem
+Anomaly DLC for the temple version of the Chalice quest
+RimJobWorld by Ed86
+RJW Sexperience Ideology by amevarashi, so followers can ask the Messiah for sex
+RJW Menstruation Cycle by lutepickle, so cum inside and pregnancy thoughts turn into blessings
+
+Required
+Harmony by Andreas Pardeike
+Biotech DLC
+
+The Messiah
+Colonists feel better just being near the Messiah, and the Messiah can talk people down out of a mental break (right click them, once a day per pawn). Kind words from the Messiah stick with people. Only one Messiah is alive at a time. Anyone else with the gene stays dormant and becomes the heir when the Messiah dies.
+
+Devotion
+Followers build devotion over time and climb from Follower to Devotee, Disciple and Zealot, and each step gives real bonuses. It builds slowly with daily caps, and it drops if they're miserable, stay away too long, or watch the Messiah go down. Zealots get Martyr's Fury when that happens.
+
+Lovin' and conversion
+Sleeping with the Messiah builds mood, opinion and devotion. With RJW it can shake someone's faith in their old beliefs and pull them over. Bad thoughts from sex with the Messiah turn into blessings for followers, and followers whose faith allows it will come ask the Messiah for it. Prisoners can end up trauma bonded.
+
+Faith
+Send out prophets to spread the faith to other factions. On the Third Day a Zealot can give their life to bring the Messiah back from the dead. Friendly visitors who share the faith leave tithes.
+
+The Chalice
+A rare quest to take back the Chalice of the Messiah from a Horax cult temple or a hostile camp. It's a relic for your faith and the only way to anoint a new Messiah when there's no heir left.
+
+Harem
+A new meme. The Messiah can marry as many as they want, and the wives live together with no jealousy. Who can join depends on the Messiah's orientation, and an asexual Messiah can't have one. Pick a Favored Consort who can calm the other wives, entice new ones, and boost devotion for anyone sleeping with the Messiah while they're close. Wives who don't get along and feel ignored might get in a catfight. Use the Taking a Consort ritual to marry someone to the Messiah whether they want it or not. If there's no Messiah, the leader gets the harem.
+
+Traits (new)
+Twelve new traits for regular pawns that play off the Messiah: Possessive and Sharing spouses, Gold Diggers and Homewreckers, true believers with Messianic Faith and Heretics who don't trust any faith and hate the Messiah most of all, Chosen Vessels, Living Sacrifices, and a few sexual ones like Yielding, Dominant, Ravenous for the Messiah and Craves the Messiah's Seed. They only show up on pawns from a faith with the Harem meme, except Heretic, which is rare and only shows up on people outside one.
+
+Whoever becomes the Messiah also picks up a trait of their own. Usually it's a good one like Radiant, Good Shepherd, Silver Tongue, Miracle Worker, Beloved, Fertile Blessing or Healing Touch, but once in a while you get a Messiah with a Boundless Appetite or a Jealous God. Every trait can be turned off in settings.
+
+Also included
+Pentadeca royal bed that sleeps 15.
+
+Want colonists to strip when it's warm? That's Thermo Dress, my separate mod. It used to be part of this one.
+
+Everything can be tweaked in Mod Settings, and hovering over any setting tells you what it does.
+
+Support my work: https://ko-fi.com/volomon</description>
+  <url>https://ko-fi.com/volomon</url>
+  <!-- vm:94fc3dd00cba8bdb2fc2c9efb8757b90de2cf394 -->
+</ModMetaData>

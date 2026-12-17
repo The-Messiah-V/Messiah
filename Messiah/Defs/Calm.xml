@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>VM_MessiahCalm</defName>
+    <driverClass>MessiahGene.JobDriver_MessiahCalm</driverClass>
+    <reportString>talking TargetA down.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

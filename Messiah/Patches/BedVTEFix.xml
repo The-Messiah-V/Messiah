@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vanilla Textures Expanded - Variations adds random single-bed graphics to RoyalBed/DoubleBed,
+     which multi-slot beds inheriting from them then draw stretched. Remove it so they keep their own art. -->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Vanilla Textures Expanded - Variations</li></mods>
+    <match Class="PatchOperationSequence">
+      <success>Always</success>
+      <operations>
+        <li Class="PatchOperationRemove">
+          <success>Always</success>
+          <xpath>/Defs/ThingDef[defName="RoyalBed"]/comps/li[@Class="VEF.Buildings.CompProperties_RandomBuildingGraphic"]</xpath>
+        </li>
+        <li Class="PatchOperationRemove">
+          <success>Always</success>
+          <xpath>/Defs/ThingDef[defName="DoubleBed"]/comps/li[@Class="VEF.Buildings.CompProperties_RandomBuildingGraphic"]</xpath>
+        </li>
+        <li Class="PatchOperationRemove">
+          <success>Always</success>
+          <xpath>/Defs/ThingDef[defName="VM_HaremBed"]/comps/li[@Class="VEF.Buildings.CompProperties_RandomBuildingGraphic"]</xpath>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

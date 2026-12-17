@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <NeedDef>
+    <defName>VM_Devotion</defName>
+    <needClass>MessiahGene.Need_Devotion</needClass>
+    <label>devotion</label>
+    <description>Devotion to the Messiah of this pawn's faith. It grows by spending time near the Messiah in good spirits, kind words, lovin', and rituals the Messiah leads. It fades with misery, long absence, and when their god falls.\n\nFollower (25): +2 mood.\nDevotee (50): +3 mood, +15% work speed, never fights the Messiah.\nDisciple (70): +4 mood, +20% conversion power, +10% social impact, half certainty loss, no prison breaks or slave rebellions.\nZealot (90): +5 mood, +15% pain shock threshold, -10% mental break threshold, +10 points shooting and melee hit chance, +5 points melee dodge, and Martyr's Fury when the Messiah falls.\n\nEach tier includes everything below it.</description>
+    <minIntelligence>Humanlike</minIntelligence>
+    <showOnNeedList>true</showOnNeedList>
+    <showForCaravanMembers>true</showForCaravanMembers>
+    <baseLevel>0</baseLevel>
+    <listPriority>45</listPriority>
+    <major>false</major>
+  </NeedDef>
+
+  <HediffDef>
+    <defName>VM_DevotionTier</defName>
+    <hediffClass>Hediff</hediffClass>
+    <label>devotion</label>
+    <description>Devotion to the Messiah.</description>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>follower</label>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>devotee</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>disciple</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+        </statOffsets>
+        <statFactors>
+          <ConversionPower>1.2</ConversionPower>
+          <SocialImpact>1.1</SocialImpact>
+          <CertaintyLossFactor>0.5</CertaintyLossFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>zealot</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+          <PainShockThreshold>0.15</PainShockThreshold>
+          <MentalBreakThreshold>-0.10</MentalBreakThreshold>
+        </statOffsets>
+        <statFactors>
+          <ConversionPower>1.2</ConversionPower>
+          <SocialImpact>1.1</SocialImpact>
+          <CertaintyLossFactor>0.5</CertaintyLossFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>VM_MartyrsFury</defName>
+    <hediffClass>Hediff</hediffClass>
+    <label>Martyr's Fury</label>
+    <description>Their god has fallen. They fight like the possessed until the Messiah rises.</description>
+    <defaultLabelColor>(1, 0.35, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <statOffsets>
+          <PainShockThreshold>0.25</PainShockThreshold>
+          <MentalBreakThreshold>-0.50</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>VM_DevotionMood</defName>
+    <workerClass>MessiahGene.ThoughtWorker_Devotion</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li><label>follower of the Messiah</label><description>I follow the Messiah.</description><baseMoodEffect>2</baseMoodEffect></li>
+      <li><label>devotee of the Messiah</label><description>I serve the Messiah with pride.</description><baseMoodEffect>3</baseMoodEffect></li>
+      <li><label>disciple of the Messiah</label><description>I carry the Messiah's word.</description><baseMoodEffect>4</baseMoodEffect></li>
+      <li><label>zealot of the Messiah</label><description>I would die for the Messiah.</description><baseMoodEffect>5</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_MessiahDied</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li><label>our god is dead</label><description>The Messiah is dead. How could this happen?</description><baseMoodEffect>-12</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

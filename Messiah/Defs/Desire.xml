@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <InteractionDef>
+    <defName>VM_AskMessiahForLovin</defName>
+    <label>ask the Messiah for lovin'</label>
+    <workerClass>MessiahGene.InteractionWorker_AskMessiah</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/VM_AskLovin_RJW</symbol>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef] [asked] [RECIPIENT_nameDef], [INITIATOR_possessive] Messiah, [request].</li>
+        <li>asked->asked</li>
+        <li>asked->begged</li>
+        <li>asked->pleaded with</li>
+        <li>asked->boldly propositioned</li>
+        <li>asked->knelt before</li>
+        <li>request->for a night together</li>
+        <li>request->to be blessed with [RECIPIENT_possessive] touch</li>
+        <li>request->for the honor of sharing [RECIPIENT_possessive] bed</li>
+        <li>request->to lie with [RECIPIENT_objective]</li>
+        <li>request->for a moment of divine union</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <JobDef>
+    <defName>VM_SeekMessiah</defName>
+    <driverClass>MessiahGene.JobDriver_SeekMessiah</driverClass>
+    <reportString>seeking out TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>VM_MessiahRaped</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li><label>violated by a follower</label><description>One of my own followers forced themselves on me.</description><baseMoodEffect>-10</baseMoodEffect></li>
+      <li><label>violated and defiled</label><description>One of my own followers forced themselves on me and finished inside me.</description><baseMoodEffect>-20</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
