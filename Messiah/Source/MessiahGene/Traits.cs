@@ -75,13 +75,12 @@ namespace MessiahGene
         }
     }
 
-    // Messiah only traits can't be given to anyone but a Messiah, by any mod, event or growth moment.
-    // A pawn with the Messiah gene can be given one directly, for example with a character editor.
+    // Messiah only traits never show up on a pawn by chance when it is generated.
+    // Anything else, such as a character editor or dev mode, can give them to anyone.
     [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.GainTrait))]
     public static class Patch_MessiahOnlyTraits
     {
-        static bool Prefix(Trait trait, Pawn ___pawn) =>
-            VT.granting || trait == null || !VT.MessiahOnly(trait.def) || MessiahUtil.IsMessiah(___pawn);
+        static bool Prefix(Trait trait) => VT.granting || trait == null || !TraitGen.active || !VT.MessiahOnly(trait.def);
     }
 
     // ================= Who can roll the regular traits =================
