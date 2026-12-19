@@ -79,9 +79,32 @@ namespace MessiahGene
         }
 
         // every in-game hour
+        // With RJW Menstruation, a female Messiah ovulates twice as many eggs, so twins and more come far more often.
+        // The gene is given while she is the Messiah and taken away again if she stops being one.
+        static GeneDef twinGene; static bool twinLooked;
+        static void Multiples(Pawn living)
+        {
+            if (!twinLooked) { twinLooked = true; twinGene = DefDatabase<GeneDef>.GetNamedSilentFail("Menstruation_DoubleOvulation"); }
+            var g = DevotionGame.Inst; if (twinGene == null || g == null) return;
+            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoCryptosleep)
+            {
+                if (p.genes == null) continue;
+                string key = "twin_" + p.GetUniqueLoadID();
+                bool given = g.seenPregnancies.Contains(key);
+                bool want = p == living && IsFemaleMessiah(p);
+                if (want && !given && !p.genes.HasActiveGene(twinGene)) { p.genes.AddGene(twinGene, true); g.seenPregnancies.Add(key); }
+                else if (!want && given)
+                {
+                    var gene = p.genes.GetGene(twinGene); if (gene != null) p.genes.RemoveGene(gene);
+                    g.seenPregnancies.Remove(key);
+                }
+            }
+        }
+
         public static void Tick()
         {
             var m = Living;
+            try { Multiples(m); } catch (Exception e) { Log.Warning("[Messiah] multiples: " + e.Message); }
             if (!IsFemaleMessiah(m)) { carrying.Clear(); return; }
             var preg = PregnancyOf(m, out Pawn father);
             if (preg == null) { carrying.Remove(m.thingIDNumber); return; }
