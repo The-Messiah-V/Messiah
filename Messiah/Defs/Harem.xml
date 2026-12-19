@@ -5,7 +5,7 @@
   <MemeDef MayRequire="Ludeon.RimWorld.Ideology">
     <defName>VM_Harem</defName>
     <label>harem</label>
-    <description>The Messiah is meant to have many wives. The Messiah, or the leader only when there is no Messiah, may marry without limit, and the wives live as one household without jealousy. One of them can be raised up as the Favored Consort. Which genders can join depends on the Messiah's orientation, and an asexual Messiah cannot keep a harem.</description>
+    <description>The Messiah is meant to have many spouses. The Messiah, or the leader only when there is no Messiah, may marry without limit, and the spouses live as one household without jealousy. One of them can be raised up as the Favored Consort. Which genders can join depends on the Messiah's orientation, and an asexual Messiah cannot keep a harem.</description>
     <iconPath>UI/Memes/VM_Harem</iconPath>
     <groupDef>Misc</groupDef>
     <impact>2</impact>
@@ -23,7 +23,7 @@
   <PreceptDef ParentName="PreceptRoleSingleBase" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>VM_FavoredConsort</defName>
     <label>favored consort</label>
-    <description>The Messiah's chosen wife. The Favored Consort has no limits on the devotion they can gain, and anyone who lies with the Messiah while the Consort is close by gains extra devotion. The Consort can calm the other spouses, entice new ones, and is needed for the ritual that takes a new wife.</description>
+    <description>The Messiah's chosen spouse. The Favored Consort has no limits on the devotion they can gain, and anyone who lies with the Messiah while the Consort is close by gains extra devotion. The Consort can calm the other spouses, entice new ones, and is needed for the ritual that takes a new spouse.</description>
     <iconPath>UI/Roles/VM_FavoredConsort</iconPath>
     <nameMaker>VM_NamerRoleConsort</nameMaker>
     <displayOrderInImpact>3</displayOrderInImpact>
@@ -50,7 +50,7 @@
         <li>r_roleName(p=4)->favored consort</li>
         <li>r_roleName->first consort</li>
         <li>r_roleName->chosen consort</li>
-        <li>r_roleName->first wife</li>
+        <li>r_roleName->first spouse</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -135,7 +135,7 @@
         <allowChild>false</allowChild>
       </li>
       <li Class="MessiahGene.RitualRole_Bride">
-        <label>bride</label>
+        <label>betrothed</label>
         <id>bride</id>
         <maxCount>1</maxCount>
         <required>True</required>
@@ -144,7 +144,7 @@
         <allowChild>false</allowChild>
       </li>
       <li Class="MessiahGene.RitualRole_HaremWife">
-        <label>wife</label>
+        <label>spouse</label>
         <id>wife1</id>
         <maxCount>1</maxCount>
         <required>True</required>
@@ -170,7 +170,7 @@
           <li Class="StageFailTrigger_TargetPawnUnreachable">
             <takerId>consort</takerId>
             <takeeId>bride</takeeId>
-            <desc>The bride cannot be reached.</desc>
+            <desc>The betrothed cannot be reached.</desc>
           </li>
         </failTriggers>
         <roleBehaviors>
@@ -242,7 +242,7 @@
 
   <RitualOutcomeEffectDef MayRequire="Ludeon.RimWorld.Ideology">
     <defName>VM_TakeConsort</defName>
-    <description>Depending on ritual quality, everyone attending will get a mood boost, and the bride will take the marriage better or worse. The bride becomes a wife of the Messiah either way.</description>
+    <description>Depending on ritual quality, everyone attending will get a mood boost, and the betrothed will take the marriage better or worse. The betrothed becomes a spouse of the Messiah either way.</description>
     <workerClass>MessiahGene.RitualOutcomeEffectWorker_TakeConsort</workerClass>
     <startingQuality>0.2</startingQuality>
     <comps>
@@ -292,7 +292,7 @@
         <label>Terrible</label>
         <memory>VM_AttendedConsortTerrible</memory>
         <roleIdsNotGainingMemory><li>bride</li></roleIdsNotGainingMemory>
-        <description>The {0} was terrible. Nobody felt it was a real wedding, and the bride took it especially hard.</description>
+        <description>The {0} was terrible. Nobody felt it was a real wedding, and the betrothed took it especially hard.</description>
         <positivityIndex>-1</positivityIndex>
       </li>
       <li>
@@ -316,7 +316,7 @@
         <label>Unforgettable</label>
         <memory>VM_AttendedConsortUnforgettable</memory>
         <roleIdsNotGainingMemory><li>bride</li></roleIdsNotGainingMemory>
-        <description>The {0} was unforgettable. Everyone will be talking about it for days, and even the bride was moved by it.</description>
+        <description>The {0} was unforgettable. Everyone will be talking about it for days, and even the betrothed was moved by it.</description>
         <positivityIndex>2</positivityIndex>
       </li>
     </outcomeChances>
@@ -327,7 +327,7 @@
     <ritualBehavior>VM_TakeConsort</ritualBehavior>
     <ritualTargetFilter>AltarOrRitualSpot</ritualTargetFilter>
     <ritualObligationTargetFilter>RitualSpotOrAltar</ritualObligationTargetFilter>
-    <ritualExplanation>The bride becomes one of the Messiah's wives, willing or not.</ritualExplanation>
+    <ritualExplanation>The betrothed becomes one of the Messiah's spouses, willing or not.</ritualExplanation>
     <ritualOutcomeEffect>VM_TakeConsort</ritualOutcomeEffect>
     <alwaysStartAnytime>true</alwaysStartAnytime>
     <canMergeGizmosFromDifferentIdeos>false</canMergeGizmosFromDifferentIdeos>
@@ -336,7 +336,7 @@
   <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
     <defName>VM_TakeConsortRitual</defName>
     <label>taking a consort</label>
-    <description>Bring someone before the household and make them a wife of the Messiah, whether they want it or not. The Messiah (or the leader, only if there is no Messiah), the Favored Consort and one other wife must take part. Someone who is already married loses that marriage and suffers for it. Followers of the faith are honored by it. Anyone else resents it. Only works on adults of a gender the Messiah is attracted to.</description>
+    <description>Bring someone before the household and make them a spouse of the Messiah, whether they want it or not. The Messiah (or the leader, only if there is no Messiah), the Favored Consort and one other spouse must take part. Someone who is already married loses that marriage and suffers for it. Followers of the faith are honored by it. Anyone else resents it. Only works on adults of a gender the Messiah is attracted to.</description>
     <issue>Ritual</issue>
     <preceptClass>Precept_Ritual</preceptClass>
     <visible>false</visible>
@@ -414,7 +414,7 @@
     <stages>
       <li>
         <label>envious of the household</label>
-        <description>The Messiah has a whole household of wives, and I am not one of them.</description>
+        <description>The Messiah has a whole household of spouses, and I am not one of them.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
       <li>
@@ -445,7 +445,7 @@
     <stages>
       <li>
         <label>forced into marriage</label>
-        <description>I was made a wife of someone whose faith I do not share. Nobody asked me.</description>
+        <description>I was made a spouse of someone whose faith I do not share. Nobody asked me.</description>
         <baseMoodEffect>-15</baseMoodEffect>
       </li>
     </stages>

@@ -19,6 +19,12 @@ namespace MessiahGene
     public static class MessiahUtil
     {
         public static bool IsMessiah(Pawn p) => p?.genes != null && p.genes.HasActiveGene(MDefOf.VM_Messiah);
+        // Pronouns for the Messiah (or any pawn): she/her when female, he/him otherwise.
+        public static bool Fem(Pawn p) => p != null && p.gender == Gender.Female;
+        public static string He(Pawn p) => Fem(p) ? "she" : "he";
+        public static string Him(Pawn p) => Fem(p) ? "her" : "him";
+        public static string His(Pawn p) => Fem(p) ? "her" : "his";
+        public static string Himself(Pawn p) => Fem(p) ? "herself" : "himself";
     }
 
     [StaticConstructorOnStartup]

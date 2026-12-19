@@ -80,7 +80,7 @@
     <degreeDatas>
       <li>
         <label>chosen vessel</label>
-        <description>{PAWN_nameDef} was made to carry the Messiah's children. Any child {PAWN_pronoun} has with the Messiah is always born with the Messiah gene as a possible heir, and {PAWN_pronoun} is happier for as long as {PAWN_pronoun} carries one.</description>
+        <description>{PAWN_nameDef} was made to carry the Messiah's children. When the Messiah is a man, any child {PAWN_pronoun} has with the Messiah is always born with the Messiah gene as a possible heir, and {PAWN_pronoun} is happier for as long as {PAWN_pronoun} carries one.</description>
       </li>
     </degreeDatas>
   </TraitDef>
@@ -145,7 +145,7 @@
     <degreeDatas>
       <li>
         <label>craves the Messiah's seed</label>
-        <description>{PAWN_nameDef} wants to carry the Messiah's child more than anything. {PAWN_pronoun} is very happy while pregnant with one, and gets restless when it has been a long time without one.</description>
+        <description>{PAWN_nameDef} wants to carry the Messiah's child more than anything. When the Messiah is a man, {PAWN_pronoun} is very happy while pregnant with one, and gets restless when it has been a long time without one.</description>
       </li>
     </degreeDatas>
   </TraitDef>
@@ -346,4 +346,72 @@
     <stages><li><label>strayed from me</label><baseOpinionOffset>-30</baseOpinionOffset></li></stages>
   </ThoughtDef>
 
+
+  <!-- ================= Machine God ================= -->
+  <TraitDef>
+    <defName>VM_MachineMind</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>machine mind</label>
+        <description>{PAWN_nameDef} thinks like a machine now. Feelings reach {PAWN_objective} less and less as the Machine God grows, good and bad alike, until nothing does. {PAWN_pronoun} never gets into social fights, throws tantrums, goes on insult sprees or binges, and is harder to break. Nothing psychic can touch {PAWN_objective}, and {PAWN_pronoun} can never use psychic powers.</description>
+        <statOffsets>
+          <MentalBreakThreshold>-0.10</MentalBreakThreshold>
+        </statOffsets>
+        <disallowedMentalStates>
+          <li>SocialFighting</li>
+          <li>Tantrum</li>
+          <li>TargetedTantrum</li>
+          <li>BedroomTantrum</li>
+          <li>InsultingSpree</li>
+          <li>TargetedInsultingSpree</li>
+          <li>Binging_Food</li>
+          <li>Binging_DrugMajor</li>
+          <li>Binging_DrugExtreme</li>
+          <li>SadisticRage</li>
+          <li>CorpseObsession</li>
+        </disallowedMentalStates>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+
+  <TraitDef>
+    <defName>VM_ChosenFather</defName>
+    <commonality>0.4</commonality>
+    <commonalityFemale>0</commonalityFemale>
+    <degreeDatas>
+      <li>
+        <label>chosen father</label>
+        <description>{PAWN_nameDef} was made to father the Messiah's children. When the Messiah is a woman, any child she bears by {PAWN_objective} is always born with the Messiah gene as a possible heir, and {PAWN_pronoun} is happier for as long as she carries it.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThoughtDef>
+    <defName>VM_ChosenFatherJoy</defName>
+    <workerClass>MessiahGene.ThoughtWorker_ChosenFather</workerClass>
+    <stages><li><label>chosen father</label><description>The Messiah carries my child. This is what I was made for.</description><baseMoodEffect>8</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <TraitDef>
+    <defName>VM_DevotedLover</defName>
+    <commonality>0.4</commonality>
+    <commonalityFemale>0</commonalityFemale>
+    <degreeDatas>
+      <li>
+        <label>devoted lover</label>
+        <description>{PAWN_nameDef} wants nothing more than to give the Messiah a child. When the Messiah is a woman, {PAWN_pronoun} is very happy while she carries {PAWN_possessive} child, and gets restless when it has been a long time since she last did.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <ThoughtDef>
+    <defName>VM_DevotedLoverThought</defName>
+    <workerClass>MessiahGene.ThoughtWorker_DevotedLover</workerClass>
+    <stages>
+      <li><label>she carries my child</label><description>The Messiah carries my child. Nothing else matters.</description><baseMoodEffect>12</baseMoodEffect></li>
+      <li><label>longing to give the Messiah a child</label><description>It has been too long. I want to give the Messiah a child again.</description><baseMoodEffect>-6</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -51,6 +51,8 @@ namespace MessiahGene
         public bool desireEnabled = true, rapedMoodEnabled = true; public float rapedMoodOutside = -10f, rapedMoodInside = -20f; public float desireCooldownHours = 4f, dLossRejected = 3f;
         // Chalice
         public bool chaliceEnabled = true, cheatGivesChalice = true;
+        // Godhead
+        public bool godheadEnabled = true;
         public float questRampPerDay = 0.001f, questChanceMax = 0.5f, questCooldownYears = 1.5f, wardenStrongPoints = 1500f, chaliceAttendDevotion = 10f;
 
         static readonly HarmonyLib.AccessTools.FieldRef<TraitDef, float> fCom = HarmonyLib.AccessTools.FieldRefAccess<TraitDef, float>("commonality");
@@ -90,6 +92,7 @@ namespace MessiahGene
             Scribe_Values.Look(ref thirdDayDevotion, "thirdDayDevotion", 15f);
             Scribe_Values.Look(ref desireEnabled, "desireEnabled3", true); Scribe_Values.Look(ref askNotice, "askNotice", 0);
             Scribe_Values.Look(ref rapedMoodEnabled, "rapedMoodEnabled", true); Scribe_Values.Look(ref rapedMoodOutside, "rapedMoodOutside", -10f); Scribe_Values.Look(ref rapedMoodInside, "rapedMoodInside", -20f); Scribe_Values.Look(ref desireCooldownHours, "desireCooldownHours", 4f); Scribe_Values.Look(ref dLossRejected, "dLossRejected", 3f);
+            Scribe_Values.Look(ref godheadEnabled, "godheadEnabled", true);
             Scribe_Values.Look(ref chaliceEnabled, "chaliceEnabled", true); Scribe_Values.Look(ref cheatGivesChalice, "cheatGivesChalice", true);
             Scribe_Values.Look(ref questRampPerDay, "questRampPerDay", 0.001f); Scribe_Values.Look(ref questChanceMax, "questChanceMax", 0.5f); Scribe_Values.Look(ref questCooldownYears, "questCooldownYears2", 1.5f);
             Scribe_Values.Look(ref wardenStrongPoints, "wardenStrongPoints", 1500f); Scribe_Values.Look(ref chaliceAttendDevotion, "chaliceAttendDevotion", 10f);
@@ -269,6 +272,7 @@ namespace MessiahGene
             groups.Add(("Faith", new[] { "Faith", "Chalice" }));
             if (ModsConfig.IdeologyActive) groups.Add(("Harem", new[] { "Harem" }));
             groups.Add(("Traits", new[] { "Traits" }));
+            groups.Add(("Godhead", new[] { "Godhead" }));
             var tabs = groups.Select(g => g.name).ToList();
             if (tab >= tabs.Count) tab = 0;
 
@@ -457,6 +461,11 @@ namespace MessiahGene
                     }
 #endif
                     break;
+                case "Godhead":
+                    if (!ModsConfig.RoyaltyActive) { l.Label("Godhead needs Royalty. It stays off without it."); break; }
+                    C(l, "Godhead enabled", ref S.godheadEnabled);
+                    l.Label("When off, there is no rite, no devotion bar, no deeds tracking and no god powers.");
+                    break;
                 case "Chalice":
                     C(l, "Chalice quests enabled", ref S.chaliceEnabled);
                     F(l, "Daily chance grows by (% per day)", ref S.questRampPerDay, 0f, 0.02f, "0.000");
@@ -507,16 +516,16 @@ namespace MessiahGene
                 case "Harem":
                     l.Label("The Harem meme lets the Messiah (or the leader, if there is no Messiah) marry without limit, and those spouses are the harem. Only genders that fit the Messiah's orientation count, and an asexual Messiah cannot keep a harem.");
                     l.Gap(6f);
-                    P(l, "Wives work faster by", ref S.wifeWorkSpeed);
+                    P(l, "Spouses work faster by", ref S.wifeWorkSpeed);
                     F(l, "Envy mood for unmarried followers", ref S.envyMood, -20f, 0f);
                     P(l, "Catfight chance per day", ref S.catfightChance);
                     F(l, "Favored Consort aura radius (tiles)", ref S.consortAuraRadius, 1f, 30f);
                     F(l, "Favored Consort aura devotion multiplier", ref S.consortAuraMult, 1f, 5f, "0.00");
                     P(l, "Calm chance per point of Social", ref S.calmPerSocial);
                     F(l, "Entice: faith loss multiplier", ref S.enticeGospelMult, 1f, 5f, "0.00");
-                    F(l, "Taken as a wife: mood if same faith", ref S.takenBlessedMood, 0f, 40f);
-                    F(l, "Taken as a wife: mood if other faith", ref S.takenForcedMood, -40f, 0f);
-                    F(l, "Taken as a wife: extra mood if already married", ref S.tornMood, -40f, 0f);
+                    F(l, "Taken as a spouse: mood if same faith", ref S.takenBlessedMood, 0f, 40f);
+                    F(l, "Taken as a spouse: mood if other faith", ref S.takenForcedMood, -40f, 0f);
+                    F(l, "Taken as a spouse: extra mood if already married", ref S.tornMood, -40f, 0f);
                     break;
             }
             }

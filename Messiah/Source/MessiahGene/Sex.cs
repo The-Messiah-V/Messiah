@@ -75,6 +75,7 @@ namespace MessiahGene
             if (cap > 0f) amount = Mathf.Min(amount, cap);
             if (Prefs.DevMode) Log.Message($"[Messiah] Gospel {preacher.LabelShort} -> {convert.LabelShort}: sat {satisfaction:0.00}->{sat:0.00}, mult {mult:0.00}, cap {cap:0.000}, catharsis {catharsis}, certainty -{amount:0.000}");
             bool converted = convert.ideo.IdeoConversionAttempt(amount, preacher.Ideo, true);
+            if (converted) GodDeeds.Converted();
             if (converted)
                 Find.LetterStack.ReceiveLetter("Converted by the Messiah", $"{convert.LabelShort} has abandoned {before.name} and now follows {preacher.Ideo.name}, brought to the faith by {preacher.LabelShort}.", LetterDefOf.PositiveEvent, new LookTargets(convert, preacher));
             else if (S.gospelMessages)
@@ -150,6 +151,16 @@ namespace MessiahGene
             return messiahPenetrates && !condom && HasPenis(messiah) && SexActs.CumInside(fKey?.GetValue(props) as InteractionDef);
         }
 
+        // From the partner's side: did the partner penetrate the Messiah and finish inside her?
+        static bool PartnerCameInside(Pawn partner, Pawn messiah, object props)
+        {
+            bool reverse = fRevese != null && (bool)fRevese.GetValue(props);
+            bool receiver = fReceiver != null && (bool)fReceiver.GetValue(props);
+            bool messiahPenetrates = receiver ? !reverse : reverse;
+            bool condom = fCondom != null && (bool)fCondom.GetValue(props);
+            return !messiahPenetrates && !condom && HasPenis(partner) && SexActs.CumInside(fKey?.GetValue(props) as InteractionDef);
+        }
+
         static void MessiahRaped(Pawn messiah, Pawn rapist, object props)
         {
             if (!S.rapedMoodEnabled) return;
@@ -208,6 +219,7 @@ namespace MessiahGene
                     float sat = Intended(pp, other, __state, willing);
                     if (!rape && VT.Has(other, VT.Dominant)) sat *= 1.25f;
                     DevotionGame.Inst?.AddLover(other);        // anyone who has had sex with the Messiah uses the lover cap
+                    GodDeeds.Lovin(self, other, rape);
                     Flips.MarkPartner(other, self);
                     if (rape) TraumaBondUtil.Check(other, self);
                     SexLogic.Union(other, self, Mathf.Clamp(Mathf.Round(sat * S.unionOpinionPerSat), 1f, S.unionOpinionMax));
@@ -221,6 +233,7 @@ namespace MessiahGene
                     Flips.MarkPartner(self, other);
                     if (!selfIsRapist && self.Ideo != null && self.Ideo == other.Ideo && MessiahCameInside(self, other, props))
                         Flips.GiveFilled(self, other);
+                    if (PartnerCameInside(self, other, props)) FemaleMessiah.NoteInside(other, self);
                     return;
                 }
 
@@ -247,6 +260,7 @@ namespace MessiahGene
             var S = MessiahMod.S;
             if (!MessiahUtil.IsMessiah(otherPawn)) return;
             if (MessiahUtil.IsMessiah(otherPawn)) DevotionGame.Inst?.AddLover(__instance.pawn);
+            GodDeeds.Lovin(otherPawn, __instance.pawn, false);
             SexLogic.Union(__instance.pawn, otherPawn, S.unionOpinionVanilla);
             if (S.gospelByMessiah) SexLogic.Gospel(__instance.pawn, otherPawn, S.vanillaLovinSat);
         }

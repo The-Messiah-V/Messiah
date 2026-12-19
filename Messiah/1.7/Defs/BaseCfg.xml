@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- 9442102aff3d17f51647cdfc355416a2ce58d3c2 -->
-  <ThingDef Name="BaseCfg_02f8b128b" Abstract="True">
-    <description>91ad653e7ca378bbadfd7291c9cd44c3b323088b</description>
-  </ThingDef>
-</Defs>

@@ -92,7 +92,7 @@ namespace MessiahGene
             }
             // Live birth of the Messiah's child: keep vanilla's thought, add ours on top
             if (n == "BabyBorn") { Pregnancies.Born(thinker); return false; }
-            if (PregnancyNeg.Contains(n)) return Pregnancies.Carrying(thinker); // drop the pregnancy negatives for the Messiah's child
+            if (PregnancyNeg.Contains(n)) return Pregnancies.Carrying(thinker) || (FemaleMessiah.IsFemaleMessiah(thinker) && FemaleMessiah.Carrying(thinker)); // drop the pregnancy negatives for the Messiah's child
 
 #if !STEAM
             if (!AgeGate.Adult(thinker)) return false; // adults only, always
@@ -189,6 +189,7 @@ namespace MessiahGene
                 foreach (var h in p.health.hediffSet.hediffs)
                 {
                     var f = Father(h);
+                    if (IsMessiahFather(f) && !g.seenPregnancies.Contains("asp_" + h.GetUniqueLoadID())) { g.seenPregnancies.Add("asp_" + h.GetUniqueLoadID()); AsparaMod.MaleRoll(p, f, h); }
                     if (!IsMessiahFather(f) || f.Ideo == null || p.Ideo != f.Ideo) continue;
                     stillCarrying.Add(p.thingIDNumber);
                     carrying[p.thingIDNumber] = f;

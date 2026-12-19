@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Patch>
-  <!-- c8412a1eb4e0861c5c62a5b6ac304fb3f841e063 -->
-  <Operation Class="PatchOperationAdd">
-    <success>Always</success>
-    <xpath>Defs/ThingDef[defName="BaseCfg_02f8b128"]</xpath>
-    <value><description>c55ec74364541a130c4ccb767ea35ea94c16bfd8</description></value>
-  </Operation>
-</Patch>

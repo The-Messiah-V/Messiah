@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Mend</defName>
+    <label>mend</label>
+    <description>Heals most of one person's injuries. Costs 10 Grace, 8 at stage 10.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Mend</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>10</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Mend</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Calm</defName>
+    <label>calm aura</label>
+    <description>Ends mental breaks within 10 tiles and keeps everyone there from breaking for a day. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Calm</iconPath>
+    <cooldownTicksRange>20000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Calm</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_ThousandArms</defName>
+    <label>thousand arms</label>
+    <description>Tends and half-heals every ally within 12 tiles. Costs 45 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_ThousandArms</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>45</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>ThousandArms</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Plenty</defName>
+    <label>miracle of plenty</label>
+    <description>Creates simple meals equal to about two days of food for the colony. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Plenty</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Plenty</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Raise</defName>
+    <label>raise the fallen</label>
+    <description>Brings a dead person back to life with no side effects. Costs 60 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Raise</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>5</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>false</canTargetPawns><canTargetItems>true</canTargetItems><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>60</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Raise</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Smite</defName>
+    <label>smite</label>
+    <description>Strikes one enemy with lightning. Costs 10 Grace, 8 at stage 10.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Smite</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>10</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Smite</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Terror</defName>
+    <label>terror</label>
+    <description>Enemies within 8 tiles flee in panic. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Terror</iconPath>
+    <cooldownTicksRange>20000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Terror</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Bulwark</defName>
+    <label>heavenly bulwark</label>
+    <description>Raises a dome that stops incoming bullets for a short time. Costs 45 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Bulwark</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>45</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Bulwark</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Kneel</defName>
+    <label>kneel</label>
+    <description>One enemy drops their weapon and collapses, ready to be captured. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Kneel</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>12</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Kneel</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Wrath</defName>
+    <label>wrath of heaven</label>
+    <description>Lightning strikes up to 10 enemies in an area. It never touches the Messiah or the faithful. Costs 60 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Wrath</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>60</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Wrath</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Insight</defName>
+    <label>insight</label>
+    <description>One follower works, researches and learns much faster for a day. Costs 10 Grace, 8 at stage 10.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Insight</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>10</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Insight</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Stillness</defName>
+    <label>stillness</label>
+    <description>Freezes enemies in a small area for about 10 seconds. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Stillness</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>25</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Stillness</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Visions</defName>
+    <label>visions</label>
+    <description>The next major threat within 3 days is foretold and arrives 6 hours later. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Visions</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Visions</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Dharma</defName>
+    <label>teach the dharma</label>
+    <description>Permanently raises one skill of a follower by 2 levels. Once per person, ever. Costs 45 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Dharma</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>5</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>45</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Dharma</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Enlightenment</defName>
+    <label>enlightenment</label>
+    <description>Every colonist on the map gains great focus and calm for 3 days. Costs 60 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Enlightenment</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>60</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Enlightenment</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Overload</defName>
+    <label>overload</label>
+    <description>An EMP burst that stuns mechs and turrets and drains shields. It spares colonists. Costs 10 Charge, 8 at stage 10.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Overload</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>25</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>10</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Overload</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Command</defName>
+    <label>command machines</label>
+    <description>Takes over enemy mechs within 8 tiles for a day. Large mechs may resist. Costs 45 Charge.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Command</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>45</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Command</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Remake</defName>
+    <label>remake</label>
+    <description>Installs a bionic part on a follower. Once per person, ever. Costs 25 Charge.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Remake</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>5</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Remake</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Chassis</defName>
+    <label>hardened chassis</label>
+    <description>Takes almost no damage for about 20 seconds. Costs 25 Charge.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Chassis</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Chassis</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Singularity</defName>
+    <label>singularity</label>
+    <description>Within 25 tiles, takes over enemy mechs up to twice the Machine God's free bandwidth for 2 hours, stuns the rest and shuts down enemy turrets. Costs 60 Charge.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Singularity</iconPath>
+    <cooldownTicksRange>420000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>60</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Singularity</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Embrace</defName>
+    <label>embrace</label>
+    <description>Fills an adult follower's need for lovin' and lifts their mood. Costs 10 Grace, 8 at stage 10.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Embrace</iconPath>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>3</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>10</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Embrace</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Charm</defName>
+    <label>charm</label>
+    <description>One enemy stops fighting and wanders off. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Charm</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams><canTargetPawns>true</canTargetPawns><canTargetSelf>false</canTargetSelf><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Charm</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Blessed</defName>
+    <label>blessed conception</label>
+    <description>The Messiah's next child is far more likely to be an Aspara. Costs 25 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Blessed</iconPath>
+    <cooldownTicksRange>180000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>25</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Blessed</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Union</defName>
+    <label>rite of union</label>
+    <description>Every adult colonist on the map gains devotion and a large mood boost. Costs 45 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Union</iconPath>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>45</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Union</effect></li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>VM_Ab_Bliss</defName>
+    <label>bliss</label>
+    <description>Every adult on the map is overwhelmed with pleasure. Enemies are stunned and dazed; allies are lifted. Costs 60 Grace.</description>
+    <iconPath>UI/Godhead/Abilities/VM_Ab_Bliss</iconPath>
+    <cooldownTicksRange>420000</cooldownTicksRange>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.5</warmupTime>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetLocations>false</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MessiahGene.CompProperties_GodDevotionCost"><cost>60</cost></li>
+      <li Class="MessiahGene.CompProperties_GodEffect"><effect>Bliss</effect></li>
+    </comps>
+  </AbilityDef>
+  <HediffDef>
+    <defName>VM_CalmBlessing</defName>
+    <label>calm blessing</label>
+    <description>Calmed by the Compassionate One. Will not break.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statOffsets><MentalBreakThreshold>-1</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Insight</defName>
+    <label>insight</label>
+    <description>Sharpened by the Awakened One.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><ResearchSpeed>1.5</ResearchSpeed><WorkSpeedGlobal>1.25</WorkSpeedGlobal></statFactors><statOffsets><GlobalLearningFactor>0.5</GlobalLearningFactor></statOffsets></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Enlightened</defName>
+    <label>enlightened</label>
+    <description>Touched by the Awakened One's enlightenment.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><ResearchSpeed>1.5</ResearchSpeed><WorkSpeedGlobal>1.25</WorkSpeedGlobal></statFactors><statOffsets><MentalBreakThreshold>-1</MentalBreakThreshold></statOffsets></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_HardenedChassis</defName>
+    <label>hardened chassis</label>
+    <description>The Machine God's body is nearly impervious.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><IncomingDamageFactor>0.05</IncomingDamageFactor></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_BlessedConception</defName>
+    <label>blessed conception</label>
+    <description>The Messiah's next child is far more likely to be an Aspara.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>900000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Kneeling</defName>
+    <label>kneeling</label>
+    <description>Forced to kneel before the Guardian of Heaven.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><capMods><li><capacity>Consciousness</capacity><setMax>0.1</setMax></li><li><capacity>Moving</capacity><setMax>0</setMax></li></capMods></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Dazed</defName>
+    <label>dazed</label>
+    <description>Still reeling from bliss.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1800</disappearsAfterTicks></li></comps>
+    <stages><li><statFactors><ShootingAccuracyPawn>0.7</ShootingAccuracyPawn><MeleeHitChance>0.7</MeleeHitChance><MoveSpeed>0.7</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>VM_Embraced</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>embraced by my god</label><description>The Tantric God held me. I feel whole.</description><baseMoodEffect>15</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_RiteOfUnion</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>rite of union</label><description>We were joined in the rite. I belong to something greater.</description><baseMoodEffect>20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_Bliss</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>bliss</label><description>Pure bliss washed over everything.</description><baseMoodEffect>20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_EnlightenedMood</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>enlightened</label><description>My mind is clear and still.</description><baseMoodEffect>15</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <HediffDef>
+    <defName>VM_GuardianAura</defName>
+    <label>guardian's presence</label>
+    <description>Fighting beside the Guardian of Heaven.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><MeleeHitChance>5</MeleeHitChance><ShootingAccuracyPawn>5</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>2</minSeverity><statOffsets><MeleeHitChance>10</MeleeHitChance><ShootingAccuracyPawn>10</ShootingAccuracyPawn></statOffsets></li>
+      <li><minSeverity>3</minSeverity><statOffsets><MeleeHitChance>15</MeleeHitChance><ShootingAccuracyPawn>15</ShootingAccuracyPawn></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Foresight</defName>
+    <label>foreseen</label>
+    <description>The Awakened One sees every move before it is made.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><MoveSpeed>0.9</MoveSpeed><MeleeHitChance>0.9</MeleeHitChance><ShootingAccuracyPawn>0.9</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><MoveSpeed>0.878</MoveSpeed><MeleeHitChance>0.878</MeleeHitChance><ShootingAccuracyPawn>0.878</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><MoveSpeed>0.856</MoveSpeed><MeleeHitChance>0.856</MeleeHitChance><ShootingAccuracyPawn>0.856</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>4</minSeverity><statFactors><MoveSpeed>0.833</MoveSpeed><MeleeHitChance>0.833</MeleeHitChance><ShootingAccuracyPawn>0.833</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>5</minSeverity><statFactors><MoveSpeed>0.811</MoveSpeed><MeleeHitChance>0.811</MeleeHitChance><ShootingAccuracyPawn>0.811</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>6</minSeverity><statFactors><MoveSpeed>0.789</MoveSpeed><MeleeHitChance>0.789</MeleeHitChance><ShootingAccuracyPawn>0.789</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>7</minSeverity><statFactors><MoveSpeed>0.767</MoveSpeed><MeleeHitChance>0.767</MeleeHitChance><ShootingAccuracyPawn>0.767</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><MoveSpeed>0.744</MoveSpeed><MeleeHitChance>0.744</MeleeHitChance><ShootingAccuracyPawn>0.744</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><MoveSpeed>0.722</MoveSpeed><MeleeHitChance>0.722</MeleeHitChance><ShootingAccuracyPawn>0.722</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><MoveSpeed>0.7</MoveSpeed><MeleeHitChance>0.7</MeleeHitChance><ShootingAccuracyPawn>0.7</ShootingAccuracyPawn></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_HiveMind</defName>
+    <label>hive mind</label>
+    <description>Linked to the Machine God.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><MeleeDamageFactor>1.1</MeleeDamageFactor><ShootingAccuracyPawn>1.1</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><MeleeDamageFactor>1.122</MeleeDamageFactor><ShootingAccuracyPawn>1.122</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><MeleeDamageFactor>1.144</MeleeDamageFactor><ShootingAccuracyPawn>1.144</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>4</minSeverity><statFactors><MeleeDamageFactor>1.167</MeleeDamageFactor><ShootingAccuracyPawn>1.167</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>5</minSeverity><statFactors><MeleeDamageFactor>1.189</MeleeDamageFactor><ShootingAccuracyPawn>1.189</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>6</minSeverity><statFactors><MeleeDamageFactor>1.211</MeleeDamageFactor><ShootingAccuracyPawn>1.211</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>7</minSeverity><statFactors><MeleeDamageFactor>1.233</MeleeDamageFactor><ShootingAccuracyPawn>1.233</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><MeleeDamageFactor>1.256</MeleeDamageFactor><ShootingAccuracyPawn>1.256</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><MeleeDamageFactor>1.278</MeleeDamageFactor><ShootingAccuracyPawn>1.278</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor><ShootingAccuracyPawn>1.3</ShootingAccuracyPawn></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_TargetingLink</defName>
+    <label>targeting link</label>
+    <description>The Machine God guides this colonist's aim.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><ShootingAccuracyPawn>3</ShootingAccuracyPawn></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Allured</defName>
+    <label>allured</label>
+    <description>Distracted by the Tantric God.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><MeleeHitChance>0.9</MeleeHitChance><ShootingAccuracyPawn>0.9</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><MeleeHitChance>0.8</MeleeHitChance><ShootingAccuracyPawn>0.8</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><MeleeHitChance>0.7</MeleeHitChance><ShootingAccuracyPawn>0.7</ShootingAccuracyPawn></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_LoverResolve</defName>
+    <label>lover's resolve</label>
+    <description>Fighting for the Tantric God.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><MoveSpeed>1.2</MoveSpeed></statFactors><statOffsets><MentalBreakThreshold>-1</MentalBreakThreshold></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_WarriorsVigor</defName>
+    <label>warrior's vigor</label>
+    <description>Strengthened by a night with the Guardian of Heaven.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_WarriorsVigor2</defName>
+    <label>warrior's vigor</label>
+    <description>Strengthened by a night with the Guardian of Heaven.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>4</ShootingAccuracyPawn></statOffsets><statFactors><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_TantricLearning</defName>
+    <label>tantric meditation</label>
+    <description>Mind opened by union with the Awakened One.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><GlobalLearningFactor>0.5</GlobalLearningFactor></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Afterglow</defName>
+    <label>afterglow</label>
+    <description>Healing faster after union with the Tantric God.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><InjuryHealingFactor>1.5</InjuryHealingFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>VM_MachineLove</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>union with the machine</label><description>The Machine God never tires. I have never felt anything like it.</description><baseMoodEffect>12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_TantricLovin</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>sacred union</label><description>Lying with the Tantric God was holy.</description><baseMoodEffect>5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_TantricLovin2</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>sacred union</label><description>Lying with the Tantric God was holy beyond words.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_Detachment</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>attached to comfort</label><description>This room is too lavish. Comfort clouds the mind.</description><baseMoodEffect>-5</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>VM_HolyTributeLetter</defName>
+    <letterClass>MessiahGene.ChoiceLetter_HolyTribute</letterClass>
+    <color>(0.8, 0.35, 0.35)</color>
+    <flashColor>(0.8, 0.35, 0.35)</flashColor>
+    <arriveSound>LetterArrive_BadUrgent</arriveSound>
+  </LetterDef>
+  <HediffDef>
+    <defName>VM_Champion</defName>
+    <label>holy champion</label>
+    <description>Chosen to lead a crusade against the Messiah.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages><li>
+      <painFactor>0.5</painFactor>
+      <statOffsets><MeleeHitChance>8</MeleeHitChance><ShootingAccuracyPawn>5</ShootingAccuracyPawn><MeleeDodgeChance>10</MeleeDodgeChance></statOffsets>
+      <statFactors><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors>
+    </li></stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>VM_HolyVictory</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>Holy War won</label><description>Our faith has triumphed.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>VM_HolyDefeat</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>Holy War lost</label><description>Our faith was humbled.</description><baseMoodEffect>-10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+</Defs>

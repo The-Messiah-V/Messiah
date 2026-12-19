@@ -365,7 +365,7 @@ namespace MessiahGene
     // ================= Favored Consort =================
     public class RoleRequirement_HaremWife : RoleRequirement
     {
-        public override string GetLabel(Precept_Role role) => "a wife of the Messiah (or of the leader if there is no Messiah)";
+        public override string GetLabel(Precept_Role role) => "a spouse of the Messiah (or of the leader if there is no Messiah)";
         // The game re-checks this on load and every so often. Don't strip the role over a moment where the Messiah
         // can't be looked up (loading a save, or the Messiah lying dead waiting to rise).
         public override bool Met(Pawn p, Precept_Role role)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>VM_HolyPregnancy</defName>
+    <workerClass>MessiahGene.ThoughtWorker_HolyPregnancy</workerClass>
+    <stages><li><label>holy pregnancy</label><description>I carry the next of the line. The faithful look at me with wonder.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>VM_MessiahWithChild</defName>
+    <workerClass>MessiahGene.ThoughtWorker_MessiahWithChild</workerClass>
+    <stages><li><label>the Messiah is with child</label><description>The Messiah carries a child. The line goes on.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+</Defs>

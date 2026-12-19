@@ -117,7 +117,7 @@ namespace MessiahGene
             if (now % 60 != 0) return;
             Succession.Tick(now);
             DevotionUtil.SecondLossTick(now);
-            if (now % 2500 == 0 || !pregInit) { pregInit = true; Pregnancies.Tick(); }
+            if (now % 2500 == 0 || !pregInit) { pregInit = true; Pregnancies.Tick(); try { FemaleMessiah.Tick(); } catch (System.Exception e) { Log.ErrorOnce("[Messiah] female Messiah: " + e, 0x5f3a11); } }
             ThirdDay.Tick(now);
             Prophet.Tick(now);
             ChaliceUtil.Tick(now);
@@ -510,11 +510,13 @@ namespace MessiahGene
             bool together = sameMap || (pawn.GetCaravan() != null && pawn.GetCaravan() == m.GetCaravan());
             if (together) lastWithTick = now;
 
-            if (sameMap && pawn.Spawned && m.Spawned && pawn.Position.InHorDistOf(m.Position, S.dNearRadius) && mood >= S.dNearMoodMin)
+            // a stage 10 Machine God gives no comfort, but his followers serve his purpose regardless of mood
+            bool machine = GodPassives.Is(GodType.Machine, 10) && m == Godhead.Messiah;
+            if (sameMap && pawn.Spawned && m.Spawned && pawn.Position.InHorDistOf(m.Position, S.dNearRadius) && (mood >= S.dNearMoodMin || machine))
                 DevotionUtil.Gain(pawn, S.dGainNearPerHour * hours, m, GainSource.Near);
             // low mood: scales from nothing at the threshold to the full loss at 0% mood
             float shepherd = VT.Has(m, VT.GoodShepherd) ? 0.5f : 1f;
-            if (sameMap && mood < S.dLowMoodMax && S.dLowMoodMax > 0f)
+            if (sameMap && !machine && mood < S.dLowMoodMax && S.dLowMoodMax > 0f)
                 CurLevel -= shepherd * S.dLowMoodMaxLossPerDay * ((S.dLowMoodMax - mood) / S.dLowMoodMax) * (150f / 60000f);
             // away from him: flat loss per day after the grace period; Zealots and trauma-bonded are exempt
             if (!together && Tier < 4 && now - lastWithTick > S.dAbsenceDays * 60000f && TraumaBondUtil.BondOf(pawn) == null && !VT.Has(pawn, VT.MessianicFaith))
@@ -545,6 +547,7 @@ namespace MessiahGene
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
+            if (GodPassives.Is(GodType.Machine, 10)) return ThoughtState.Inactive; // the emotionless machine gives no comfort
             int t = DevotionUtil.Tier(p);
             return t > 0 ? ThoughtState.ActiveAtStage(t - 1) : ThoughtState.Inactive;
         }
@@ -595,6 +598,8 @@ namespace MessiahGene
     [HarmonyPatch(typeof(ShotReport), nameof(ShotReport.HitFactorFromShooter))]
     public static class Patch_ZealotAim
     {
+        // Runs first so Yayo's Combat, which recalculates this value in its own postfix, counts the bonus once and not twice.
+        [HarmonyPriority(Priority.First)]
         public static void Postfix(Thing caster, ref float __result)
         {
             if (caster is Pawn p && DevotionUtil.Tier(p) >= 4) __result = Mathf.Min(1f, __result + MessiahMod.S.zealotAim);

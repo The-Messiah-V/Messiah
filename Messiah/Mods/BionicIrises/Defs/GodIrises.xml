@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BionicIrises.BionicIrisDef>
+    <defName>VM_Iris_Compassion</defName>
+    <label>godhead iris</label>
+    <hediffs><li>VM_GodEye_Compassion</li></hediffs>
+    <texPath>Godhead/Irises/Compassion</texPath>
+    <priority>100</priority>
+  </BionicIrises.BionicIrisDef>
+  <BionicIrises.BionicIrisDef>
+    <defName>VM_Iris_Guardian</defName>
+    <label>godhead iris</label>
+    <hediffs><li>VM_GodEye_Guardian</li></hediffs>
+    <texPath>Godhead/Irises/Guardian</texPath>
+    <priority>100</priority>
+  </BionicIrises.BionicIrisDef>
+  <BionicIrises.BionicIrisDef>
+    <defName>VM_Iris_Awakened</defName>
+    <label>godhead iris</label>
+    <hediffs><li>VM_GodEye_Awakened</li></hediffs>
+    <texPath>Godhead/Irises/Awakened</texPath>
+    <priority>100</priority>
+  </BionicIrises.BionicIrisDef>
+  <BionicIrises.BionicIrisDef>
+    <defName>VM_Iris_Machine</defName>
+    <label>godhead iris</label>
+    <hediffs><li>VM_GodEye_Machine</li></hediffs>
+    <texPath>Godhead/Irises/Machine</texPath>
+    <priority>100</priority>
+  </BionicIrises.BionicIrisDef>
+  <BionicIrises.BionicIrisDef>
+    <defName>VM_Iris_MachineCombat</defName>
+    <label>godhead iris</label>
+    <hediffs><li>VM_GodEye_MachineCombat</li></hediffs>
+    <texPath>Godhead/Irises/MachineCombat</texPath>
+    <priority>100</priority>
+  </BionicIrises.BionicIrisDef>
+  <BionicIrises.BionicIrisDef>
+    <defName>VM_Iris_Tantric</defName>
+    <label>godhead iris</label>
+    <hediffs><li>VM_GodEye_Tantric</li></hediffs>
+    <texPath>Godhead/Irises/Tantric</texPath>
+    <priority>100</priority>
+  </BionicIrises.BionicIrisDef>
+</Defs>

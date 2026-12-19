@@ -22,6 +22,11 @@ namespace MessiahGene
         public int cooldownUntil = -1;
         public int lastRollDay = -1, rollStartDay = -1;
         public Settlement settlement;   // a stolen chalice is kept inside this settlement
+        public int lostSince = -1;      // tick the chalice was lost while he was a godhead
+        public bool lostWarned;
+        public int lostDeadline = -1;   // tick the godhead falls if the Chalice is not back
+        public int nextUsurpAt = -1;    // tick the thieves next try to drink
+        public Faction usurper;         // a faction whose champion drank from the stolen Chalice and rose as a false god
 
         public void ExposeData()
         {
@@ -36,6 +41,11 @@ namespace MessiahGene
             Scribe_Values.Look(ref lastRollDay, "lastRollDay", -1);
             Scribe_Values.Look(ref rollStartDay, "rollStartDay", -1);
             Scribe_References.Look(ref settlement, "settlement");
+            Scribe_Values.Look(ref lostSince, "lostSince", -1);
+            Scribe_Values.Look(ref lostWarned, "lostWarned");
+            Scribe_References.Look(ref usurper, "usurper");
+            Scribe_Values.Look(ref lostDeadline, "lostDeadline", -1);
+            Scribe_Values.Look(ref nextUsurpAt, "nextUsurpAt", -1);
         }
     }
 
@@ -125,6 +135,90 @@ namespace MessiahGene
             Find.LetterStack.ReceiveLetter(title, text, LetterDefOf.PositiveEvent, new LookTargets(t));
         }
 
+        // ---------- a godhead without his Chalice ----------
+        public const int LostDays = 15;
+        // Where the Chalice is right now: the thing itself, the settlement that holds it, or the quest site.
+        public static LookTargets Where()
+        {
+            var c = C; if (c == null) return LookTargets.Invalid;
+            if (c.thing != null && !c.thing.Destroyed) return new LookTargets(c.thing);
+            if (c.settlement != null && !c.settlement.Destroyed) return new LookTargets(c.settlement);
+            if (c.quest != null && c.quest.State == QuestState.Ongoing) { var t = c.quest.QuestLookTargets.FirstOrDefault(x => x.IsValid); if (t.IsValid) return new LookTargets(t); }
+            return LookTargets.Invalid;
+        }
+        public static bool Known => C != null && (C.everOwned || C.stage != ChaliceState.None);
+        public static bool Lost => C != null && C.everOwned && C.stage == ChaliceState.Held;
+        public static int LostDaysLeft => C == null || C.lostDeadline < 0 ? -1 : Mathf.CeilToInt((C.lostDeadline - Find.TickManager.TicksGame) / (float)Day);
+
+        // After 15 days the faction holding the Chalice has its champion drink. The Chalice was not made for them, so it rarely works.
+        public const float UsurpChance = 0.10f;
+        public static bool UsurperAttempt(ChaliceState c, float? forcedRoll = null)
+        {
+            Faction f = c.holder; if (f == null || f.defeated) return false;
+            bool ok = (forcedRoll ?? Rand.Value) < UsurpChance;
+            if (ok)
+            {
+                c.usurper = f;
+                Find.LetterStack.ReceiveLetter("A false god rises", "The champion of " + f.Name + " has drunk from the Chalice of the Messiah, and it has answered.\n\nA false god now leads " + f.Name + ". Every strike they send in war is half again as strong. Take the Chalice back from them and the false god falls.", LetterDefOf.ThreatBig, Where());
+            }
+            else
+                Find.LetterStack.ReceiveLetter("The Chalice refuses them", "The champion of " + f.Name + " drank from the Chalice of the Messiah. It gave nothing. The Chalice was not made for them.\n\nThey still hold it and will try again in " + UsurpEveryDays + " days. Take it back and the Messiah can ascend again.", LetterDefOf.NeutralEvent, Where());
+            return ok;
+        }
+
+        // The Chalice is what holds a godhead up. Once it has been his and is taken, he has 15 days to win it back or the godhead falls.
+        // How long he has: time to heal, gather a caravan and assault, plus the trip there and back. Never under 20 days or over 60.
+        public static int DeadlineDays(ChaliceState c)
+        {
+            int travel = 0;
+            try
+            {
+                Map home = Godhead.Messiah?.MapHeld ?? Find.AnyPlayerHomeMap;
+                if (home != null && c.settlement != null && !c.settlement.Destroyed)
+                    travel = CaravanArrivalTimeEstimator.EstimatedTicksToArrive(home.Tile, c.settlement.Tile, null);
+            }
+            catch { travel = 0; }
+            if (travel <= 0) travel = 5 * Day;
+            return Mathf.Clamp(Mathf.CeilToInt(14f + 2f * travel / Day), 20, 60);
+        }
+        public const int UsurpEveryDays = 15;
+
+        public static void LostCheck(ChaliceState c, int now)
+        {
+            // the thieves try to drink every 15 days for as long as they hold it, starting once his time is up
+            if (!Lost) { c.nextUsurpAt = -1; }
+            else if (c.usurper == null && c.nextUsurpAt >= 0 && now >= c.nextUsurpAt) { c.nextUsurpAt = now + UsurpEveryDays * Day; UsurperAttempt(c); }
+
+            Pawn m = Godhead.Messiah;
+            bool god = Godhead.Enabled && m != null && Godhead.IsGod(m);
+            if (!god || !Lost)
+            {
+                if (c.lostSince >= 0 && god) Messages.Message("The Chalice is back. " + m.LabelShort + "'s godhead is safe.", m, MessageTypeDefOf.PositiveEvent, false);
+                c.lostSince = -1; c.lostWarned = false; c.lostDeadline = -1;
+                if (Lost && c.nextUsurpAt < 0) c.nextUsurpAt = now + UsurpEveryDays * Day;
+                return;
+            }
+            if (c.lostSince < 0)
+            {
+                int days = DeadlineDays(c);
+                c.lostSince = now; c.lostWarned = false; c.lostDeadline = now + days * Day; c.nextUsurpAt = c.lostDeadline;
+                Find.LetterStack.ReceiveLetter("The Chalice is lost", "The Chalice of the Messiah has been taken. It is what holds " + m.LabelShort + "'s godhead up.\n\nWin it back within " + days + " days or the godhead will fall" + (GodPassives.Is(GodType.Machine) ? " and the machine in " + MessiahUtil.Him(m) + " will fail, leaving only flesh" : "") + ". Select " + m.LabelShort + " and use Find the Chalice to see where it is.", LetterDefOf.ThreatBig, Where());
+                return;
+            }
+            int left = Mathf.CeilToInt((c.lostDeadline - now) / (float)Day);
+            if (!c.lostWarned && left <= 5)
+            {
+                c.lostWarned = true;
+                Find.LetterStack.ReceiveLetter("The godhead is failing", m.LabelShort + " has " + left + " days left to win back the Chalice before the godhead falls.", LetterDefOf.ThreatBig, Where());
+            }
+            if (now >= c.lostDeadline)
+            {
+                c.lostSince = -1; c.lostWarned = false; c.lostDeadline = -1;
+                Godhead.Fall(m, "The Chalice was not won back in time.");
+                if (c.usurper == null) { c.nextUsurpAt = now + UsurpEveryDays * Day; UsurperAttempt(c); }
+            }
+        }
+
         // ---------- theft ----------
         public static void CheckCarriedOff(Pawn p)
         {
@@ -145,6 +239,7 @@ namespace MessiahGene
         {
             var c = C; if (c == null || now % 250 != 0 || !S.chaliceEnabled) return;
             int day = now / Day;
+            try { LostCheck(c, now); } catch (System.Exception e) { Log.ErrorOnce("[Messiah] chalice loss: " + e, 7741051); }
 
             if (c.quest != null)
             {
@@ -178,6 +273,7 @@ namespace MessiahGene
                 else if (InPlayerHands(c.thing) && c.stage != ChaliceState.Owned)
                 {
                     bool first = !c.everOwned;
+                    if (c.usurper != null) { Messages.Message("The Chalice is back. The false god of " + c.usurper.Name + " has fallen.", MessageTypeDefOf.PositiveEvent, false); c.usurper = null; }
                     c.stage = ChaliceState.Owned; c.everOwned = true; c.holder = null; c.located = false; c.settlement = null;
                     EndQuest(QuestEndOutcome.Success);
                     AcquiredLetter(c.thing, first);

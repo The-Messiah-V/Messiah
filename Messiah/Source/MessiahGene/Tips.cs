@@ -155,16 +155,16 @@ namespace MessiahGene
             ["Homewrecker: daily chance to talk their way into the household"] = "Each day, a Homewrecker who fits the Messiah's orientation has this chance to marry the Messiah on their own, leaving any spouse they had.",
 
             // Harem
-            ["Wives work faster by"] = "How much faster the Messiah's wives work while they are on the same map as the Messiah.",
+            ["Spouses work faster by"] = "How much faster the Messiah's spouses work while they are on the same map as the Messiah.",
             ["Envy mood for unmarried followers"] = "Unmarried followers of the faith who are the right gender for the Messiah feel a little left out. Women who can no longer have children, and asexual pawns, do not feel it. Set to 0 to turn it off.",
-            ["Catfight chance per day"] = "The daily chance two wives who dislike each other get into a fight. It only happens when one of them feels neglected that day: no sex with the Messiah, no kind words, or a harsh word. Zealots and the Favored Consort never start one.",
+            ["Catfight chance per day"] = "The daily chance two spouses who dislike each other get into a fight. It only happens when one of them feels neglected that day: no sex with the Messiah, no kind words, or a harsh word. Zealots and the Favored Consort never start one.",
             ["Favored Consort aura radius (tiles)"] = "How close the Favored Consort has to be to the Messiah for the Consort's aura to work.",
             ["Favored Consort aura devotion multiplier"] = "When the Consort is in range, anyone who has sex with the Messiah gains this many times the normal devotion for it.",
             ["Calm chance per point of Social"] = "The Favored Consort's Calm ability works on the Messiah's other spouses, even in the middle of a fight. Calming one side of a fight ends it for both. Each point of the Consort's Social skill adds this much chance to snap them out of a break.",
             ["Entice: faith loss multiplier"] = "Someone the Consort entices loses faith in their old belief this many times faster when they are with the Messiah, for a few days.",
-            ["Taken as a wife: mood if same faith"] = "How a follower of the faith feels about being taken as the Messiah's wife in the ritual.",
-            ["Taken as a wife: extra mood if already married"] = "Someone who was already married to someone else gets this on top of the other mood, because the marriage they had is gone.",
-            ["Taken as a wife: mood if other faith"] = "How someone of a different faith feels about being forced into the marriage.",
+            ["Taken as a spouse: mood if same faith"] = "How a follower of the faith feels about being taken as the Messiah's spouse in the ritual.",
+            ["Taken as a spouse: extra mood if already married"] = "Someone who was already married to someone else gets this on top of the other mood, because the marriage they had is gone.",
+            ["Taken as a spouse: mood if other faith"] = "How someone of a different faith feels about being forced into the marriage.",
 
         };
     }

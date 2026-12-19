@@ -16,13 +16,15 @@ namespace MessiahGene
         public const string MessianicFaith = "VM_MessianicFaith", Heretic = "VM_Heretic", ChosenVessel = "VM_ChosenVessel", LivingSacrifice = "VM_LivingSacrifice";
         // Sexual
         public const string Yielding = "VM_Yielding", Dominant = "VM_Dominant", Ravenous = "VM_Ravenous", CravesSeed = "VM_CravesSeed";
+        // For a woman as the Messiah (men only)
+        public const string ChosenFather = "VM_ChosenFather", DevotedLover = "VM_DevotedLover";
         // Messiah only
         public const string Radiant = "VM_Radiant", GoodShepherd = "VM_GoodShepherd", SilverTongue = "VM_SilverTongue", MiracleWorker = "VM_MiracleWorker",
             Beloved = "VM_Beloved", FertileBlessing = "VM_FertileBlessing", HealingTouch = "VM_HealingTouch", BoundlessAppetite = "VM_BoundlessAppetite", JealousGod = "VM_JealousGod";
 
         public static readonly string[] MessiahGood = { Radiant, GoodShepherd, SilverTongue, MiracleWorker, Beloved, FertileBlessing, HealingTouch };
         public static readonly string[] MessiahBad = { BoundlessAppetite, JealousGod };
-        public static readonly string[] Normal = { Possessive, Sharing, GoldDigger, Homewrecker, MessianicFaith, Heretic, ChosenVessel, LivingSacrifice, Yielding, Dominant, Ravenous, CravesSeed };
+        public static readonly string[] Normal = { Possessive, Sharing, GoldDigger, Homewrecker, MessianicFaith, Heretic, ChosenVessel, LivingSacrifice, Yielding, Dominant, Ravenous, CravesSeed, ChosenFather, DevotedLover };
         public static IEnumerable<string> All => Normal.Concat(MessiahGood).Concat(MessiahBad);
         public static bool MessiahOnly(TraitDef d) => d != null && (MessiahGood.Contains(d.defName) || MessiahBad.Contains(d.defName));
         public static bool granting;   // true only while the Messiah's own roll hands one out
@@ -38,8 +40,16 @@ namespace MessiahGene
 
         public static bool Has(Pawn p, string n)
         {
-            if (p?.story?.traits == null || !On(n)) return false;
+            if (p?.story?.traits == null || !On(n) || !GenderOk(n)) return false;
             var d = Def(n); return d != null && p.story.traits.HasTrait(d);
+        }
+
+        // Traits about carrying the Messiah's child only work for a male Messiah; the fathering ones only for a female Messiah.
+        public static bool GenderOk(string n)
+        {
+            if (n != ChosenVessel && n != CravesSeed && n != ChosenFather && n != DevotedLover) return true;
+            bool fem = MessiahUtil.Fem(DevotionUtil.Living);
+            return (n == ChosenFather || n == DevotedLover) ? fem : !fem;
         }
 
         public static int Degree(Pawn p, string n)
@@ -237,7 +247,9 @@ namespace MessiahGene
             {
                 var baby = __result as Pawn;
                 if (baby?.genes == null || geneticMother == null || father == null) return;
-                if (!VT.Has(geneticMother, VT.ChosenVessel) || !Pregnancies.IsMessiahFather(father)) return;
+                bool vessel = VT.Has(geneticMother, VT.ChosenVessel) && Pregnancies.IsMessiahFather(father);
+                bool chosenFather = VT.Has(father, VT.ChosenFather) && FemaleMessiah.IsFemaleMessiah(geneticMother);
+                if (!vessel && !chosenFather) return;
                 if (!Succession.HasGene(baby)) baby.genes.AddGene(MDefOf.VM_Messiah, false);
             }
             catch (System.Exception e) { Log.Warning("[Messiah] Chosen Vessel: " + e.Message); }
@@ -396,12 +408,17 @@ namespace MessiahGene
             {
                 foreach (var p in map.mapPawns.FreeColonistsAndPrisonersSpawned)
                     if (VT.Has(p, VT.CravesSeed) && Pregnancies.Carrying(p)) lastCarried[p.thingIDNumber] = now;
+                foreach (var p in map.mapPawns.FreeColonistsAndPrisonersSpawned)
+                    if (VT.Has(p, VT.DevotedLover) && FemaleMessiah.FatherOf(FemaleMessiah.Living) == p) lastCarried[p.thingIDNumber] = now;
                 // Chosen Vessel: any newborn of the Messiah and a Chosen Vessel gets the gene, whatever pregnancy system made it.
                 foreach (var b in map.mapPawns.AllPawnsSpawned)
                 {
                     if (b.genes == null || !b.RaceProps.Humanlike || b.ageTracker.AgeBiologicalTicks > 60000 * 3) continue;
                     var mom = b.GetMother(); var dad = b.GetFather();
-                    if (mom == null || dad == null || !VT.Has(mom, VT.ChosenVessel) || !Pregnancies.IsMessiahFather(dad)) continue;
+                    if (mom == null || dad == null) continue;
+                    bool vessel = VT.Has(mom, VT.ChosenVessel) && Pregnancies.IsMessiahFather(dad);
+                    bool chosenFather = VT.Has(dad, VT.ChosenFather) && FemaleMessiah.IsFemaleMessiah(mom);
+                    if (!vessel && !chosenFather) continue;
                     if (!Succession.HasGene(b)) b.genes.AddGene(MDefOf.VM_Messiah, false);
                 }
             }

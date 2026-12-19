@@ -1,0 +1,2530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Messiah Godhead (requires Royalty) -->
+  <HediffDef>
+    <defName>VM_Godhood</defName>
+    <label>godhood</label>
+    <description>A living god. Never needs sleep or food and does not age.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <disablesNeeds>
+          <li>Rest</li>
+          <li>Food</li>
+        </disablesNeeds>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_ArchotechCore</defName>
+    <label>archotech core</label>
+    <labelNoun>an archotech core</labelNoun>
+    <description>A machine mind grown in place of the brain's own wiring. It ties every machine part together.</description>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
+    <defaultLabelColor>(0.6, 0.8, 1)</defaultLabelColor>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>0.25</offset></li>
+        </capMods>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">4</MechBandwidth>
+          <GlobalLearningFactor>0.5</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_God_Compassion</defName>
+    <label>compassionate one</label>
+    <description>The Messiah has become the Compassionate One.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>stage 1</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>2</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>stage 2</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>3</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.2</MedicalTendQuality>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>stage 3</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>3</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.2</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>stage 4</label>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>5</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.2</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <label>stage 5</label>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>5</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.2</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <label>stage 6</label>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>7</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.4</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>7</minSeverity>
+        <label>stage 7</label>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>7</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.4</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+          <ToxicResistance>1</ToxicResistance>
+          <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>8</minSeverity>
+        <label>stage 8</label>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>10</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.4</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+          <ToxicResistance>1</ToxicResistance>
+          <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <label>stage 9</label>
+        <painFactor>0.25</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>10</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.4</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+          <ToxicResistance>1</ToxicResistance>
+          <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>stage 10</label>
+        <painFactor>0.25</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>15</InjuryHealingFactor>
+          <MeleeDamageFactor>0.7</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MedicalTendQuality>0.4</MedicalTendQuality>
+          <SocialImpact>0.2</SocialImpact>
+          <ToxicResistance>1</ToxicResistance>
+          <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+        </statOffsets>
+        <makeImmuneTo>
+          <li>Flu</li>
+          <li>Plague</li>
+          <li>Malaria</li>
+          <li>SleepingSickness</li>
+          <li>GutWorms</li>
+          <li>MuscleParasites</li>
+          <li>FibrousMechanites</li>
+          <li>SensoryMechanites</li>
+          <li>WoundInfection</li>
+          <li>FoodPoisoning</li>
+        </makeImmuneTo>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_God_Guardian</defName>
+    <label>guardian of heaven</label>
+    <description>The Messiah has become the Guardian of Heaven.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>stage 1</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.9</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>stage 2</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.9</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>stage 3</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.9</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>stage 4</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>20</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <label>stage 5</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>20</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <PainShockThreshold>0.5</PainShockThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <label>stage 6</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>20</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <PainShockThreshold>0.5</PainShockThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>7</minSeverity>
+        <label>stage 7</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>20</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <PainShockThreshold>0.5</PainShockThreshold>
+          <ArmorRating_Heat>1</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>8</minSeverity>
+        <label>stage 8</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>30</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <PainShockThreshold>0.5</PainShockThreshold>
+          <ArmorRating_Heat>1</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <label>stage 9</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MeleeDamageFactor>1.35</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>30</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <PainShockThreshold>0.5</PainShockThreshold>
+          <ArmorRating_Heat>1</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>stage 10</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.6</IncomingDamageFactor>
+          <MeleeDamageFactor>1.35</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>30</MeleeDodgeChance>
+          <MeleeHitChance>8</MeleeHitChance>
+          <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <PainShockThreshold>0.5</PainShockThreshold>
+          <ArmorRating_Heat>1</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_God_Awakened</defName>
+    <label>awakened one</label>
+    <description>The Messiah has become the Awakened One.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>stage 1</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.25</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.25</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>stage 2</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.25</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.25</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>stage 3</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.25</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.25</GlobalLearningFactor>
+          <PsychicSensitivity>0.3</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>stage 4</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.5</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.25</GlobalLearningFactor>
+          <PsychicSensitivity>0.3</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <label>stage 5</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.5</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.5</GlobalLearningFactor>
+          <PsychicSensitivity>0.6</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <label>stage 6</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.75</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.5</GlobalLearningFactor>
+          <PsychicSensitivity>0.6</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>7</minSeverity>
+        <label>stage 7</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.75</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>0.5</GlobalLearningFactor>
+          <PsychicSensitivity>1.0</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>8</minSeverity>
+        <label>stage 8</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>1.75</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>1.0</GlobalLearningFactor>
+          <PsychicSensitivity>1.0</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <label>stage 9</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>2.0</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>1.0</GlobalLearningFactor>
+          <PsychicSensitivity>1.0</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>stage 10</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <ResearchSpeed>2.5</ResearchSpeed>
+          <MeleeDamageFactor>0.8</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <GlobalLearningFactor>1.0</GlobalLearningFactor>
+          <PsychicSensitivity>1.0</PsychicSensitivity>
+          <PsychicEntropyRecoveryRate>0.15</PsychicEntropyRecoveryRate>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_God_Machine</defName>
+    <label>machine god</label>
+    <description>The Messiah has become the Machine God. The machine body no longer heals on its own: it is repaired in the repair cradle, or by the Repair Swarm core process.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>stage 1</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">2</MechBandwidth>
+          <SocialImpact>-0.03</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>stage 2</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">2</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <SocialImpact>-0.06</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>stage 3</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">2</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+          <SocialImpact>-0.09</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>stage 4</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">2</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+          <SocialImpact>-0.12</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <label>stage 5</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">6</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+          <SocialImpact>-0.15</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <label>stage 6</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+          <ConstructionSpeed>1.5</ConstructionSpeed>
+          <GeneralLaborSpeed>1.5</GeneralLaborSpeed>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">6</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+          <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+          <ArmorRating_Heat>0.3</ArmorRating_Heat>
+          <SocialImpact>-0.18</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>7</minSeverity>
+        <label>stage 7</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+          <ConstructionSpeed>1.5</ConstructionSpeed>
+          <GeneralLaborSpeed>1.5</GeneralLaborSpeed>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">6</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+          <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+          <ArmorRating_Heat>0.3</ArmorRating_Heat>
+          <SocialImpact>-0.21</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>8</minSeverity>
+        <label>stage 8</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+          <ConstructionSpeed>1.5</ConstructionSpeed>
+          <GeneralLaborSpeed>1.5</GeneralLaborSpeed>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">8</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">2</MechControlGroups>
+          <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+          <ArmorRating_Heat>0.3</ArmorRating_Heat>
+          <SocialImpact>-0.24</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <label>stage 9</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+          <ConstructionSpeed>1.5</ConstructionSpeed>
+          <GeneralLaborSpeed>1.5</GeneralLaborSpeed>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">8</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">2</MechControlGroups>
+          <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+          <ArmorRating_Heat>0.5</ArmorRating_Heat>
+          <SocialImpact>-0.27</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>stage 10</label>
+        <painFactor>0.75</painFactor>
+        <statFactors>
+          <InjuryHealingFactor>0</InjuryHealingFactor>
+          <PsychicSensitivity>0</PsychicSensitivity>
+          <ConstructionSpeed>1.5</ConstructionSpeed>
+          <GeneralLaborSpeed>1.5</GeneralLaborSpeed>
+        </statFactors>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">8</MechBandwidth>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">2</MechControlGroups>
+          <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+          <ArmorRating_Heat>0.5</ArmorRating_Heat>
+          <SocialImpact>-0.3</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_God_Tantric</defName>
+    <label>tantric god</label>
+    <description>The Messiah has become the Tantric God.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>stage 1</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.1</SocialImpact>
+          <PawnBeauty>1</PawnBeauty>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>stage 2</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.1</SocialImpact>
+          <PawnBeauty>1</PawnBeauty>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>stage 3</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.1</SocialImpact>
+          <PawnBeauty>1</PawnBeauty>
+          <NegotiationAbility>0.15</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>stage 4</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.1</SocialImpact>
+          <PawnBeauty>1</PawnBeauty>
+          <NegotiationAbility>0.15</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <label>stage 5</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.1</SocialImpact>
+          <PawnBeauty>1</PawnBeauty>
+          <NegotiationAbility>0.15</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <label>stage 6</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.25</SocialImpact>
+          <PawnBeauty>1</PawnBeauty>
+          <NegotiationAbility>0.15</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>7</minSeverity>
+        <label>stage 7</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.25</SocialImpact>
+          <PawnBeauty>2</PawnBeauty>
+          <NegotiationAbility>0.15</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>8</minSeverity>
+        <label>stage 8</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.25</SocialImpact>
+          <PawnBeauty>2</PawnBeauty>
+          <NegotiationAbility>0.15</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <label>stage 9</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.25</SocialImpact>
+          <PawnBeauty>2</PawnBeauty>
+          <NegotiationAbility>0.3</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>10</minSeverity>
+        <label>stage 10</label>
+        <painFactor>0.75</painFactor>
+        <statOffsets>
+          <SocialImpact>0.25</SocialImpact>
+          <PawnBeauty>2</PawnBeauty>
+          <NegotiationAbility>0.3</NegotiationAbility>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_ArchoFrame</defName>
+    <label>archotech frame</label>
+    <description>The Machine God's flesh has been rebuilt as an archotech frame. It hardens with every stage: tougher parts, armored skin and blood that barely flows.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55, 0.85, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>tier 1</label><totalBleedFactor>0.90</totalBleedFactor><painFactor>0.93</painFactor><statOffsets><ArmorRating_Sharp>0.03</ArmorRating_Sharp><ArmorRating_Blunt>0.04</ArmorRating_Blunt><ArmorRating_Heat>0.04</ArmorRating_Heat><ToxicResistance>0.10</ToxicResistance><PainShockThreshold>0.03</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>2</minSeverity><label>tier 2</label><totalBleedFactor>0.80</totalBleedFactor><painFactor>0.86</painFactor><statOffsets><ArmorRating_Sharp>0.06</ArmorRating_Sharp><ArmorRating_Blunt>0.08</ArmorRating_Blunt><ArmorRating_Heat>0.08</ArmorRating_Heat><ToxicResistance>0.20</ToxicResistance><PainShockThreshold>0.06</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>3</minSeverity><label>tier 3</label><totalBleedFactor>0.70</totalBleedFactor><painFactor>0.79</painFactor><statOffsets><ArmorRating_Sharp>0.09</ArmorRating_Sharp><ArmorRating_Blunt>0.12</ArmorRating_Blunt><ArmorRating_Heat>0.12</ArmorRating_Heat><ToxicResistance>0.30</ToxicResistance><PainShockThreshold>0.09</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>4</minSeverity><label>tier 4</label><totalBleedFactor>0.60</totalBleedFactor><painFactor>0.72</painFactor><statOffsets><ArmorRating_Sharp>0.12</ArmorRating_Sharp><ArmorRating_Blunt>0.16</ArmorRating_Blunt><ArmorRating_Heat>0.16</ArmorRating_Heat><ToxicResistance>0.40</ToxicResistance><PainShockThreshold>0.12</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>5</minSeverity><label>tier 5</label><totalBleedFactor>0.50</totalBleedFactor><painFactor>0.65</painFactor><statOffsets><ArmorRating_Sharp>0.15</ArmorRating_Sharp><ArmorRating_Blunt>0.20</ArmorRating_Blunt><ArmorRating_Heat>0.20</ArmorRating_Heat><ToxicResistance>0.50</ToxicResistance><PainShockThreshold>0.15</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>6</minSeverity><label>tier 6</label><totalBleedFactor>0.40</totalBleedFactor><painFactor>0.58</painFactor><statOffsets><ArmorRating_Sharp>0.18</ArmorRating_Sharp><ArmorRating_Blunt>0.24</ArmorRating_Blunt><ArmorRating_Heat>0.24</ArmorRating_Heat><ToxicResistance>0.60</ToxicResistance><PainShockThreshold>0.18</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>7</minSeverity><label>tier 7</label><totalBleedFactor>0.30</totalBleedFactor><painFactor>0.51</painFactor><statOffsets><ArmorRating_Sharp>0.21</ArmorRating_Sharp><ArmorRating_Blunt>0.28</ArmorRating_Blunt><ArmorRating_Heat>0.28</ArmorRating_Heat><ToxicResistance>0.70</ToxicResistance><PainShockThreshold>0.21</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>8</minSeverity><label>tier 8</label><totalBleedFactor>0.20</totalBleedFactor><painFactor>0.44</painFactor><statOffsets><ArmorRating_Sharp>0.24</ArmorRating_Sharp><ArmorRating_Blunt>0.32</ArmorRating_Blunt><ArmorRating_Heat>0.32</ArmorRating_Heat><ToxicResistance>0.80</ToxicResistance><PainShockThreshold>0.24</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>9</minSeverity><label>tier 9</label><totalBleedFactor>0.10</totalBleedFactor><painFactor>0.37</painFactor><statOffsets><ArmorRating_Sharp>0.27</ArmorRating_Sharp><ArmorRating_Blunt>0.36</ArmorRating_Blunt><ArmorRating_Heat>0.36</ArmorRating_Heat><ToxicResistance>0.90</ToxicResistance><PainShockThreshold>0.27</PainShockThreshold></statOffsets></li>
+      <li><minSeverity>10</minSeverity><label>tier 10</label><totalBleedFactor>0.00</totalBleedFactor><painFactor>0.30</painFactor><statOffsets><ArmorRating_Sharp>0.30</ArmorRating_Sharp><ArmorRating_Blunt>0.40</ArmorRating_Blunt><ArmorRating_Heat>0.40</ArmorRating_Heat><ToxicResistance>1.00</ToxicResistance><PainShockThreshold>0.30</PainShockThreshold></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Proc_Combat</defName>
+    <label>core: combat prediction</label>
+    <description>A core process predicting every blow and shot around the Machine God.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><ShootingAccuracyPawn>1.3</ShootingAccuracyPawn><MeleeHitChance>1.3</MeleeHitChance><MeleeDodgeChance>6</MeleeDodgeChance><AimingDelayFactor>-0.03</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>2</minSeverity><statOffsets><ShootingAccuracyPawn>1.6</ShootingAccuracyPawn><MeleeHitChance>1.6</MeleeHitChance><MeleeDodgeChance>7</MeleeDodgeChance><AimingDelayFactor>-0.06</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>3</minSeverity><statOffsets><ShootingAccuracyPawn>1.9</ShootingAccuracyPawn><MeleeHitChance>1.9</MeleeHitChance><MeleeDodgeChance>9</MeleeDodgeChance><AimingDelayFactor>-0.09</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>4</minSeverity><statOffsets><ShootingAccuracyPawn>2.2</ShootingAccuracyPawn><MeleeHitChance>2.2</MeleeHitChance><MeleeDodgeChance>10</MeleeDodgeChance><AimingDelayFactor>-0.12</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>5</minSeverity><statOffsets><ShootingAccuracyPawn>2.5</ShootingAccuracyPawn><MeleeHitChance>2.5</MeleeHitChance><MeleeDodgeChance>12</MeleeDodgeChance><AimingDelayFactor>-0.15</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>6</minSeverity><statOffsets><ShootingAccuracyPawn>2.8</ShootingAccuracyPawn><MeleeHitChance>2.8</MeleeHitChance><MeleeDodgeChance>14</MeleeDodgeChance><AimingDelayFactor>-0.18</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>7</minSeverity><statOffsets><ShootingAccuracyPawn>3.1</ShootingAccuracyPawn><MeleeHitChance>3.1</MeleeHitChance><MeleeDodgeChance>15</MeleeDodgeChance><AimingDelayFactor>-0.21</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>8</minSeverity><statOffsets><ShootingAccuracyPawn>3.4</ShootingAccuracyPawn><MeleeHitChance>3.4</MeleeHitChance><MeleeDodgeChance>17</MeleeDodgeChance><AimingDelayFactor>-0.24</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>9</minSeverity><statOffsets><ShootingAccuracyPawn>3.7</ShootingAccuracyPawn><MeleeHitChance>3.7</MeleeHitChance><MeleeDodgeChance>18</MeleeDodgeChance><AimingDelayFactor>-0.27</AimingDelayFactor></statOffsets></li>
+      <li><minSeverity>10</minSeverity><statOffsets><ShootingAccuracyPawn>4.0</ShootingAccuracyPawn><MeleeHitChance>4.0</MeleeHitChance><MeleeDodgeChance>20</MeleeDodgeChance><AimingDelayFactor>-0.30</AimingDelayFactor></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Proc_Fabrication</defName>
+    <label>core: fabrication</label>
+    <description>A core process turning spare cycles to work.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><WorkSpeedGlobal>0.25</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>2</minSeverity><statOffsets><WorkSpeedGlobal>0.30</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>3</minSeverity><statOffsets><WorkSpeedGlobal>0.35</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>4</minSeverity><statOffsets><WorkSpeedGlobal>0.40</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>5</minSeverity><statOffsets><WorkSpeedGlobal>0.45</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>6</minSeverity><statOffsets><WorkSpeedGlobal>0.50</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>7</minSeverity><statOffsets><WorkSpeedGlobal>0.55</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>8</minSeverity><statOffsets><WorkSpeedGlobal>0.60</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>9</minSeverity><statOffsets><WorkSpeedGlobal>0.65</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>10</minSeverity><statOffsets><WorkSpeedGlobal>0.70</WorkSpeedGlobal></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_ArchoChip</defName>
+    <label>archochip</label>
+    <description>An archochip pushed into this mech by the Machine God it serves. Higher tiers run faster, hit harder and shrug off more damage.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>13</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>tier 1</label><statOffsets><MoveSpeed>0.05</MoveSpeed><ArmorRating_Sharp>0.03</ArmorRating_Sharp><ArmorRating_Blunt>0.02</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.03</MeleeDamageFactor><ShootingAccuracyPawn>1.02</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>tier 2</label><statOffsets><MoveSpeed>0.10</MoveSpeed><ArmorRating_Sharp>0.06</ArmorRating_Sharp><ArmorRating_Blunt>0.04</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.06</MeleeDamageFactor><ShootingAccuracyPawn>1.04</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>tier 3</label><statOffsets><MoveSpeed>0.15</MoveSpeed><ArmorRating_Sharp>0.09</ArmorRating_Sharp><ArmorRating_Blunt>0.06</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.09</MeleeDamageFactor><ShootingAccuracyPawn>1.06</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>tier 4</label><statOffsets><MoveSpeed>0.20</MoveSpeed><ArmorRating_Sharp>0.12</ArmorRating_Sharp><ArmorRating_Blunt>0.08</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.12</MeleeDamageFactor><ShootingAccuracyPawn>1.08</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>tier 5</label><statOffsets><MoveSpeed>0.25</MoveSpeed><ArmorRating_Sharp>0.15</ArmorRating_Sharp><ArmorRating_Blunt>0.10</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.15</MeleeDamageFactor><ShootingAccuracyPawn>1.10</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>tier 6</label><statOffsets><MoveSpeed>0.30</MoveSpeed><ArmorRating_Sharp>0.18</ArmorRating_Sharp><ArmorRating_Blunt>0.12</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.18</MeleeDamageFactor><ShootingAccuracyPawn>1.12</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>tier 7</label><statOffsets><MoveSpeed>0.35</MoveSpeed><ArmorRating_Sharp>0.21</ArmorRating_Sharp><ArmorRating_Blunt>0.14</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.21</MeleeDamageFactor><ShootingAccuracyPawn>1.14</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>tier 8</label><statOffsets><MoveSpeed>0.40</MoveSpeed><ArmorRating_Sharp>0.24</ArmorRating_Sharp><ArmorRating_Blunt>0.16</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.24</MeleeDamageFactor><ShootingAccuracyPawn>1.16</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>tier 9</label><statOffsets><MoveSpeed>0.45</MoveSpeed><ArmorRating_Sharp>0.27</ArmorRating_Sharp><ArmorRating_Blunt>0.18</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.27</MeleeDamageFactor><ShootingAccuracyPawn>1.18</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>tier 10</label><statOffsets><MoveSpeed>0.50</MoveSpeed><ArmorRating_Sharp>0.30</ArmorRating_Sharp><ArmorRating_Blunt>0.20</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.30</MeleeDamageFactor><ShootingAccuracyPawn>1.20</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>11</minSeverity><label>tier 11</label><statOffsets><MoveSpeed>0.55</MoveSpeed><ArmorRating_Sharp>0.33</ArmorRating_Sharp><ArmorRating_Blunt>0.22</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.33</MeleeDamageFactor><ShootingAccuracyPawn>1.22</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>12</minSeverity><label>tier 12</label><statOffsets><MoveSpeed>0.60</MoveSpeed><ArmorRating_Sharp>0.36</ArmorRating_Sharp><ArmorRating_Blunt>0.24</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.36</MeleeDamageFactor><ShootingAccuracyPawn>1.24</ShootingAccuracyPawn></statFactors></li>
+      <li><minSeverity>13</minSeverity><label>tier 13</label><statOffsets><MoveSpeed>0.65</MoveSpeed><ArmorRating_Sharp>0.39</ArmorRating_Sharp><ArmorRating_Blunt>0.26</ArmorRating_Blunt></statOffsets><statFactors><MeleeDamageFactor>1.39</MeleeDamageFactor><ShootingAccuracyPawn>1.26</ShootingAccuracyPawn></statFactors></li>
+    </stages>
+  </HediffDef>
+  <ThingDef ParentName="BenchBase">
+    <defName>VM_ArchotechForge</defName>
+    <label>archotech forge</label>
+    <description>A forge only the Machine God can work. Archotech parts are built here for the faithful. Requires a Machine God of stage 4 or higher.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <minifiedDef />
+    <thingCategories Inherit="false" />
+    <size>(3,2)</size>
+    <costList>
+      <Plasteel>250</Plasteel>
+      <ComponentSpacer>10</ComponentSpacer>
+      <Gold>100</Gold>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>800</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <graphicData>
+      <texPath>Things/Godhead/Forge</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.5,2.5)</drawSize>
+    </graphicData>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+    </building>
+    <fillPercent>0.5</fillPercent>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <hasInteractionCell>true</hasInteractionCell>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Production</designationCategory>
+    <surfaceType>Item</surfaceType>
+    <placeWorkers>
+      <li>MessiahGene.PlaceWorker_ArchoForge</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+  <RecipeDef>
+    <defName>VM_Forge_ArchotechEye</defName>
+    <label>forge archotech eye</label>
+    <description>The Machine God forges a archotech eye.</description>
+    <jobString>Forging archotech eye.</jobString>
+    <workAmount>24000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>60</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>25</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Plasteel</li><li>ComponentSpacer</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+    <products><ArchotechEye>1</ArchotechEye></products>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <recipeUsers><li>VM_ArchotechForge</li></recipeUsers>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>VM_Forge_ArchotechArm</defName>
+    <label>forge archotech arm</label>
+    <description>The Machine God forges a archotech arm.</description>
+    <jobString>Forging archotech arm.</jobString>
+    <workAmount>32000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>90</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>7</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>35</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Plasteel</li><li>ComponentSpacer</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+    <products><ArchotechArm>1</ArchotechArm></products>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <recipeUsers><li>VM_ArchotechForge</li></recipeUsers>
+  </RecipeDef>
+  <RecipeDef>
+    <defName>VM_Forge_ArchotechLeg</defName>
+    <label>forge archotech leg</label>
+    <description>The Machine God forges a archotech leg.</description>
+    <jobString>Forging archotech leg.</jobString>
+    <workAmount>32000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+    <ingredients>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>90</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>7</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>35</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Plasteel</li><li>ComponentSpacer</li><li>Gold</li></thingDefs></fixedIngredientFilter>
+    <products><ArchotechLeg>1</ArchotechLeg></products>
+    <skillRequirements><Crafting>8</Crafting></skillRequirements>
+    <recipeUsers><li>VM_ArchotechForge</li></recipeUsers>
+  </RecipeDef>
+  <HediffDef>
+    <defName>VM_SaintsGrace</defName>
+    <label>saint's grace</label>
+    <description>The Living Saint's presence. Wounds close faster, and once a day the Saint's grace mends something medicine cannot: a scar, a lost part, a chronic illness.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.9, 0.55)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>400</disappearsAfterTicks><showRemainingTime>false</showRemainingTime></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><InjuryHealingFactor>1.15</InjuryHealingFactor><ImmunityGainSpeed>1.03</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><InjuryHealingFactor>1.30</InjuryHealingFactor><ImmunityGainSpeed>1.06</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><InjuryHealingFactor>1.45</InjuryHealingFactor><ImmunityGainSpeed>1.09</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>4</minSeverity><statFactors><InjuryHealingFactor>1.60</InjuryHealingFactor><ImmunityGainSpeed>1.12</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>5</minSeverity><statFactors><InjuryHealingFactor>1.75</InjuryHealingFactor><ImmunityGainSpeed>1.15</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>6</minSeverity><statFactors><InjuryHealingFactor>1.90</InjuryHealingFactor><ImmunityGainSpeed>1.18</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>7</minSeverity><statFactors><InjuryHealingFactor>2.05</InjuryHealingFactor><ImmunityGainSpeed>1.21</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><InjuryHealingFactor>2.20</InjuryHealingFactor><ImmunityGainSpeed>1.24</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><InjuryHealingFactor>2.35</InjuryHealingFactor><ImmunityGainSpeed>1.27</ImmunityGainSpeed></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><InjuryHealingFactor>2.50</InjuryHealingFactor><ImmunityGainSpeed>1.30</ImmunityGainSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_MercyStasis</defName>
+    <label>stasis</label>
+    <description>Held by the Living Saint's mercy. Cannot bleed, feel pain or die until treated or until it fades.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <preventsDeath>true</preventsDeath>
+    <defaultLabelColor>(1, 0.9, 0.55)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><totalBleedFactor>0</totalBleedFactor><painFactor>0</painFactor></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_HealthBlessing</defName>
+    <label>blessing of health</label>
+    <description>Blessed by the Living Saint. Fights off disease and infection far faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.9, 0.55)</defaultLabelColor>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>180000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages><li><statFactors><ImmunityGainSpeed>2</ImmunityGainSpeed><InjuryHealingFactor>1.5</InjuryHealingFactor></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_BastionBody</defName>
+    <label>bastion body</label>
+    <description>The Guardian's body has become heaven's armor. It hardens with every stage.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.85,0.4)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>tier 1</label><statOffsets><ArmorRating_Sharp>0.03</ArmorRating_Sharp><ArmorRating_Blunt>0.04</ArmorRating_Blunt><MeleeDodgeChance>2</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>2</minSeverity><label>tier 2</label><statOffsets><ArmorRating_Sharp>0.06</ArmorRating_Sharp><ArmorRating_Blunt>0.08</ArmorRating_Blunt><MeleeDodgeChance>4</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>3</minSeverity><label>tier 3</label><statOffsets><ArmorRating_Sharp>0.09</ArmorRating_Sharp><ArmorRating_Blunt>0.12</ArmorRating_Blunt><MeleeDodgeChance>6</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>4</minSeverity><label>tier 4</label><statOffsets><ArmorRating_Sharp>0.12</ArmorRating_Sharp><ArmorRating_Blunt>0.16</ArmorRating_Blunt><MeleeDodgeChance>8</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>5</minSeverity><label>tier 5</label><statOffsets><ArmorRating_Sharp>0.15</ArmorRating_Sharp><ArmorRating_Blunt>0.20</ArmorRating_Blunt><MeleeDodgeChance>10</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>6</minSeverity><label>tier 6</label><statOffsets><ArmorRating_Sharp>0.18</ArmorRating_Sharp><ArmorRating_Blunt>0.24</ArmorRating_Blunt><MeleeDodgeChance>12</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>7</minSeverity><label>tier 7</label><statOffsets><ArmorRating_Sharp>0.21</ArmorRating_Sharp><ArmorRating_Blunt>0.28</ArmorRating_Blunt><MeleeDodgeChance>14</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>8</minSeverity><label>tier 8</label><statOffsets><ArmorRating_Sharp>0.24</ArmorRating_Sharp><ArmorRating_Blunt>0.32</ArmorRating_Blunt><MeleeDodgeChance>16</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>9</minSeverity><label>tier 9</label><statOffsets><ArmorRating_Sharp>0.27</ArmorRating_Sharp><ArmorRating_Blunt>0.36</ArmorRating_Blunt><MeleeDodgeChance>18</MeleeDodgeChance></statOffsets></li>
+      <li><minSeverity>10</minSeverity><label>tier 10</label><statOffsets><ArmorRating_Sharp>0.30</ArmorRating_Sharp><ArmorRating_Blunt>0.40</ArmorRating_Blunt><MeleeDodgeChance>20</MeleeDodgeChance></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_HeavensWall</defName>
+    <label>heaven's wall</label>
+    <description>Under the Guardian's wall. Cannot die while it lasts; mortal wounds down instead.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.85,0.4)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <preventsDeath>true</preventsDeath>
+    <stages>
+      <li></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_SeerCore</defName>
+    <label>seer's core</label>
+    <description>The Awakened One's mind has become a psychic core. Every stage sharpens it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.75,0.6,1)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>tier 1</label><statOffsets><PsychicSensitivity>0.08</PsychicSensitivity><MeditationFocusGain>0.05</MeditationFocusGain><GlobalLearningFactor>0.10</GlobalLearningFactor><ResearchSpeed>0.05</ResearchSpeed><MeleeDodgeChance>1.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.975</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>tier 2</label><statOffsets><PsychicSensitivity>0.16</PsychicSensitivity><MeditationFocusGain>0.10</MeditationFocusGain><GlobalLearningFactor>0.20</GlobalLearningFactor><ResearchSpeed>0.10</ResearchSpeed><MeleeDodgeChance>3.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.950</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>tier 3</label><statOffsets><PsychicSensitivity>0.24</PsychicSensitivity><MeditationFocusGain>0.15</MeditationFocusGain><GlobalLearningFactor>0.30</GlobalLearningFactor><ResearchSpeed>0.15</ResearchSpeed><MeleeDodgeChance>4.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.925</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>tier 4</label><statOffsets><PsychicSensitivity>0.32</PsychicSensitivity><MeditationFocusGain>0.20</MeditationFocusGain><GlobalLearningFactor>0.40</GlobalLearningFactor><ResearchSpeed>0.20</ResearchSpeed><MeleeDodgeChance>6.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.900</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>tier 5</label><statOffsets><PsychicSensitivity>0.40</PsychicSensitivity><MeditationFocusGain>0.25</MeditationFocusGain><GlobalLearningFactor>0.50</GlobalLearningFactor><ResearchSpeed>0.25</ResearchSpeed><MeleeDodgeChance>7.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.875</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>tier 6</label><statOffsets><PsychicSensitivity>0.48</PsychicSensitivity><MeditationFocusGain>0.30</MeditationFocusGain><GlobalLearningFactor>0.60</GlobalLearningFactor><ResearchSpeed>0.30</ResearchSpeed><MeleeDodgeChance>9.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.850</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>tier 7</label><statOffsets><PsychicSensitivity>0.56</PsychicSensitivity><MeditationFocusGain>0.35</MeditationFocusGain><GlobalLearningFactor>0.70</GlobalLearningFactor><ResearchSpeed>0.35</ResearchSpeed><MeleeDodgeChance>10.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.825</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>tier 8</label><statOffsets><PsychicSensitivity>0.64</PsychicSensitivity><MeditationFocusGain>0.40</MeditationFocusGain><GlobalLearningFactor>0.80</GlobalLearningFactor><ResearchSpeed>0.40</ResearchSpeed><MeleeDodgeChance>12.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.800</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>tier 9</label><statOffsets><PsychicSensitivity>0.72</PsychicSensitivity><MeditationFocusGain>0.45</MeditationFocusGain><GlobalLearningFactor>0.90</GlobalLearningFactor><ResearchSpeed>0.45</ResearchSpeed><MeleeDodgeChance>13.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.775</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>tier 10</label><statOffsets><PsychicSensitivity>0.80</PsychicSensitivity><MeditationFocusGain>0.50</MeditationFocusGain><GlobalLearningFactor>1.00</GlobalLearningFactor><ResearchSpeed>0.50</ResearchSpeed><MeleeDodgeChance>15.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.750</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_MindLink</defName>
+    <label>mind link</label>
+    <description>Sharing the Awakened One's mind. Learns and works far faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.75,0.6,1)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><GlobalLearningFactor>0.60</GlobalLearningFactor><WorkSpeedGlobal>0.13</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>2</minSeverity><statOffsets><GlobalLearningFactor>0.70</GlobalLearningFactor><WorkSpeedGlobal>0.16</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>3</minSeverity><statOffsets><GlobalLearningFactor>0.80</GlobalLearningFactor><WorkSpeedGlobal>0.19</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>4</minSeverity><statOffsets><GlobalLearningFactor>0.90</GlobalLearningFactor><WorkSpeedGlobal>0.22</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>5</minSeverity><statOffsets><GlobalLearningFactor>1.00</GlobalLearningFactor><WorkSpeedGlobal>0.25</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>6</minSeverity><statOffsets><GlobalLearningFactor>1.10</GlobalLearningFactor><WorkSpeedGlobal>0.28</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>7</minSeverity><statOffsets><GlobalLearningFactor>1.20</GlobalLearningFactor><WorkSpeedGlobal>0.31</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>8</minSeverity><statOffsets><GlobalLearningFactor>1.30</GlobalLearningFactor><WorkSpeedGlobal>0.34</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>9</minSeverity><statOffsets><GlobalLearningFactor>1.40</GlobalLearningFactor><WorkSpeedGlobal>0.37</WorkSpeedGlobal></statOffsets></li>
+      <li><minSeverity>10</minSeverity><statOffsets><GlobalLearningFactor>1.50</GlobalLearningFactor><WorkSpeedGlobal>0.40</WorkSpeedGlobal></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_NirvanaHaste</defName>
+    <label>nirvana</label>
+    <description>Moving outside of time while the Awakened One holds it still.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.75,0.6,1)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1200</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><statOffsets><MoveSpeed>2</MoveSpeed></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_DivineBody</defName>
+    <label>divine body</label>
+    <description>The Divine Lover's body: beautiful, tireless and magnetic.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.6,0.8)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>tier 1</label><statOffsets><PawnBeauty>0.2</PawnBeauty><SocialImpact>0.04</SocialImpact><MoveSpeed>0.05</MoveSpeed><MentalBreakThreshold>-0.01</MentalBreakThreshold><MeleeDodgeChance>1.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.97</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>tier 2</label><statOffsets><PawnBeauty>0.4</PawnBeauty><SocialImpact>0.08</SocialImpact><MoveSpeed>0.10</MoveSpeed><MentalBreakThreshold>-0.02</MentalBreakThreshold><MeleeDodgeChance>3.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.94</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>tier 3</label><statOffsets><PawnBeauty>0.6</PawnBeauty><SocialImpact>0.12</SocialImpact><MoveSpeed>0.15</MoveSpeed><MentalBreakThreshold>-0.03</MentalBreakThreshold><MeleeDodgeChance>4.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.91</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>tier 4</label><statOffsets><PawnBeauty>0.8</PawnBeauty><SocialImpact>0.16</SocialImpact><MoveSpeed>0.20</MoveSpeed><MentalBreakThreshold>-0.04</MentalBreakThreshold><MeleeDodgeChance>6.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.88</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>tier 5</label><statOffsets><PawnBeauty>1.0</PawnBeauty><SocialImpact>0.20</SocialImpact><MoveSpeed>0.25</MoveSpeed><MentalBreakThreshold>-0.05</MentalBreakThreshold><MeleeDodgeChance>7.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>tier 6</label><statOffsets><PawnBeauty>1.2</PawnBeauty><SocialImpact>0.24</SocialImpact><MoveSpeed>0.30</MoveSpeed><MentalBreakThreshold>-0.06</MentalBreakThreshold><MeleeDodgeChance>9.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.82</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>tier 7</label><statOffsets><PawnBeauty>1.4</PawnBeauty><SocialImpact>0.28</SocialImpact><MoveSpeed>0.35</MoveSpeed><MentalBreakThreshold>-0.07</MentalBreakThreshold><MeleeDodgeChance>10.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.79</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>tier 8</label><statOffsets><PawnBeauty>1.6</PawnBeauty><SocialImpact>0.32</SocialImpact><MoveSpeed>0.40</MoveSpeed><MentalBreakThreshold>-0.08</MentalBreakThreshold><MeleeDodgeChance>12.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.76</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>tier 9</label><statOffsets><PawnBeauty>1.8</PawnBeauty><SocialImpact>0.36</SocialImpact><MoveSpeed>0.45</MoveSpeed><MentalBreakThreshold>-0.09</MentalBreakThreshold><MeleeDodgeChance>13.5</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.73</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>tier 10</label><statOffsets><PawnBeauty>2.0</PawnBeauty><SocialImpact>0.40</SocialImpact><MoveSpeed>0.50</MoveSpeed><MentalBreakThreshold>-0.10</MentalBreakThreshold><MeleeDodgeChance>15.0</MeleeDodgeChance></statOffsets><statFactors><IncomingDamageFactor>0.70</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_UnionStrength</defName>
+    <label>union strength</label>
+    <description>Strength drawn from every lover bonded to the Divine Lover.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.6,0.8)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>1 bonded</label><statOffsets><MeleeHitChance>0.3</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.03</MeleeDamageFactor><IncomingDamageFactor>0.98</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>2 bonded</label><statOffsets><MeleeHitChance>0.6</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.06</MeleeDamageFactor><IncomingDamageFactor>0.96</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>3 bonded</label><statOffsets><MeleeHitChance>0.9</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.09</MeleeDamageFactor><IncomingDamageFactor>0.94</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>4 bonded</label><statOffsets><MeleeHitChance>1.2</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.12</MeleeDamageFactor><IncomingDamageFactor>0.92</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>5 bonded</label><statOffsets><MeleeHitChance>1.5</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.15</MeleeDamageFactor><IncomingDamageFactor>0.90</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>6 bonded</label><statOffsets><MeleeHitChance>1.8</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.18</MeleeDamageFactor><IncomingDamageFactor>0.88</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>7 bonded</label><statOffsets><MeleeHitChance>2.1</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.21</MeleeDamageFactor><IncomingDamageFactor>0.86</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>8 bonded</label><statOffsets><MeleeHitChance>2.4</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.24</MeleeDamageFactor><IncomingDamageFactor>0.84</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>9 bonded</label><statOffsets><MeleeHitChance>2.7</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.27</MeleeDamageFactor><IncomingDamageFactor>0.82</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>10 bonded</label><statOffsets><MeleeHitChance>3.0</MeleeHitChance></statOffsets><statFactors><MeleeDamageFactor>1.30</MeleeDamageFactor><IncomingDamageFactor>0.80</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_UnionBond</defName>
+    <label>union bond</label>
+    <description>Bonded to the Divine Lover. Shares a little of the Divine Lover's strength.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.6,0.8)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><statOffsets><WorkSpeedGlobal>0.02</WorkSpeedGlobal><GlobalLearningFactor>0.03</GlobalLearningFactor><MentalBreakThreshold>-0.01</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>2</minSeverity><statOffsets><WorkSpeedGlobal>0.04</WorkSpeedGlobal><GlobalLearningFactor>0.06</GlobalLearningFactor><MentalBreakThreshold>-0.02</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>3</minSeverity><statOffsets><WorkSpeedGlobal>0.06</WorkSpeedGlobal><GlobalLearningFactor>0.09</GlobalLearningFactor><MentalBreakThreshold>-0.03</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>4</minSeverity><statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal><GlobalLearningFactor>0.12</GlobalLearningFactor><MentalBreakThreshold>-0.04</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>5</minSeverity><statOffsets><WorkSpeedGlobal>0.10</WorkSpeedGlobal><GlobalLearningFactor>0.15</GlobalLearningFactor><MentalBreakThreshold>-0.05</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>6</minSeverity><statOffsets><WorkSpeedGlobal>0.12</WorkSpeedGlobal><GlobalLearningFactor>0.18</GlobalLearningFactor><MentalBreakThreshold>-0.06</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>7</minSeverity><statOffsets><WorkSpeedGlobal>0.14</WorkSpeedGlobal><GlobalLearningFactor>0.21</GlobalLearningFactor><MentalBreakThreshold>-0.07</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>8</minSeverity><statOffsets><WorkSpeedGlobal>0.16</WorkSpeedGlobal><GlobalLearningFactor>0.24</GlobalLearningFactor><MentalBreakThreshold>-0.08</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>9</minSeverity><statOffsets><WorkSpeedGlobal>0.18</WorkSpeedGlobal><GlobalLearningFactor>0.27</GlobalLearningFactor><MentalBreakThreshold>-0.09</MentalBreakThreshold></statOffsets></li>
+      <li><minSeverity>10</minSeverity><statOffsets><WorkSpeedGlobal>0.20</WorkSpeedGlobal><GlobalLearningFactor>0.30</GlobalLearningFactor><MentalBreakThreshold>-0.10</MentalBreakThreshold></statOffsets></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_Ecstasy</defName>
+    <label>ecstasy</label>
+    <description>Still burning from the Divine Lover's ecstasy. Fighting at peak strength.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1,0.6,0.8)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li></comps>
+    <stages>
+      <li><statOffsets><MoveSpeed>0.5</MoveSpeed><PainShockThreshold>0.3</PainShockThreshold></statOffsets><statFactors><MeleeDamageFactor>1.3</MeleeDamageFactor><ShootingAccuracyPawn>1.2</ShootingAccuracyPawn></statFactors></li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_LivingSaint</defName>
+    <label>living saint</label>
+    <description>The Compassionate One's body, sustained by every life saved. Wounds barely slow it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1, 0.9, 0.55)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>tier 1</label><totalBleedFactor>0.92</totalBleedFactor><statOffsets><PainShockThreshold>0.03</PainShockThreshold><ImmunityGainSpeed>0.1</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.97</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>tier 2</label><totalBleedFactor>0.84</totalBleedFactor><statOffsets><PainShockThreshold>0.06</PainShockThreshold><ImmunityGainSpeed>0.2</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.94</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>tier 3</label><totalBleedFactor>0.76</totalBleedFactor><statOffsets><PainShockThreshold>0.09</PainShockThreshold><ImmunityGainSpeed>0.3</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.91</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>tier 4</label><totalBleedFactor>0.68</totalBleedFactor><statOffsets><PainShockThreshold>0.12</PainShockThreshold><ImmunityGainSpeed>0.4</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.88</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>tier 5</label><totalBleedFactor>0.60</totalBleedFactor><statOffsets><PainShockThreshold>0.15</PainShockThreshold><ImmunityGainSpeed>0.5</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.85</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>tier 6</label><totalBleedFactor>0.52</totalBleedFactor><statOffsets><PainShockThreshold>0.18</PainShockThreshold><ImmunityGainSpeed>0.6</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.82</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>tier 7</label><totalBleedFactor>0.44</totalBleedFactor><statOffsets><PainShockThreshold>0.21</PainShockThreshold><ImmunityGainSpeed>0.7</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.79</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>tier 8</label><totalBleedFactor>0.36</totalBleedFactor><statOffsets><PainShockThreshold>0.24</PainShockThreshold><ImmunityGainSpeed>0.8</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.76</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>tier 9</label><totalBleedFactor>0.28</totalBleedFactor><statOffsets><PainShockThreshold>0.27</PainShockThreshold><ImmunityGainSpeed>0.9</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.73</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>tier 10</label><totalBleedFactor>0.20</totalBleedFactor><statOffsets><PainShockThreshold>0.30</PainShockThreshold><ImmunityGainSpeed>1.0</ImmunityGainSpeed></statOffsets><statFactors><IncomingDamageFactor>0.70</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+  <ThingDef ParentName="BedBase">
+    <defName>VM_RepairCradle</defName>
+    <label>archotech repair cradle</label>
+    <description>A repair cradle built for the Machine God alone. The Machine God's body cannot heal on its own; lying here, it is rebuilt quickly. Needs power. Set as a medical bed so the Machine God goes to it when hurt.</description>
+    <thingClass>Building_Bed</thingClass>
+    <graphicData>
+      <texPath>Things/Godhead/Cradle</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <uiIconPath>UI/Godhead/Gizmos/VM_Gz_RepairCradle</uiIconPath>
+    <castEdgeShadows>True</castEdgeShadows>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0</Flammability>
+      <BedRestEffectiveness>1</BedRestEffectiveness>
+      <Comfort>0.8</Comfort>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <size>(1,2)</size>
+    <costList>
+      <Plasteel>80</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <building>
+      <bed_showSleeperBody>False</bed_showSleeperBody>
+      <bed_healPerDay>0</bed_healPerDay>
+      <bed_defaultMedical>true</bed_defaultMedical>
+      <buildingSizeCategory>Small</buildingSizeCategory>
+    </building>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>42</pathCost>
+    <designationCategory>Furniture</designationCategory>
+    <placeWorkers>
+      <li>MessiahGene.PlaceWorker_RepairCradle</li>
+    </placeWorkers>
+  </ThingDef>
+  <HediffDef>
+    <defName>VM_MachineSkin1</defName>
+    <label>machine flesh</label>
+    <description>The Machine God's skin has turned to metal.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <skinColorTint>(0.62, 0.66, 0.72)</skinColorTint>
+    <skinColorTintStrength>0.35</skinColorTintStrength>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Machine God body skin</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Machine/Body_T1</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_MachineSkin2</defName>
+    <label>machine flesh</label>
+    <description>The Machine God's skin has turned to metal.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <skinColorTint>(0.62, 0.66, 0.72)</skinColorTint>
+    <skinColorTintStrength>0.6</skinColorTintStrength>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Machine God body skin</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Machine/Body_T2</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>Machine God head skin</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>Godhead/Machine/Head_T2</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>53</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_MachineSkin3</defName>
+    <label>machine flesh</label>
+    <description>The Machine God's skin has turned to metal.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <skinColorTint>(0.62, 0.66, 0.72)</skinColorTint>
+    <skinColorTintStrength>0.85</skinColorTintStrength>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Machine God body skin</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Machine/Body_T3</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>Machine God head skin</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>Godhead/Machine/Head_T3</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>53</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_CompassionSkin1</defName>
+    <label>saint's light</label>
+    <description>Golden light has begun to run beneath the Compassionate One's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Compassion god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Compassion/Body_T1</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_CompassionSkin2</defName>
+    <label>saint's light</label>
+    <description>Golden light has begun to run beneath the Compassionate One's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Compassion god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Compassion/Body_T2</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>Compassion god head marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>Godhead/Compassion/Head_T2</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>53</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GuardianSkin1</defName>
+    <label>heaven's sigils</label>
+    <description>Silver-blue sigils of heaven are etched into the Guardian's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Guardian god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Guardian/Body_T1</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GuardianSkin2</defName>
+    <label>heaven's sigils</label>
+    <description>Silver-blue sigils of heaven are etched into the Guardian's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Guardian god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Guardian/Body_T2</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>Guardian god head marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>Godhead/Guardian/Head_T2</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>53</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_AwakenedSkin1</defName>
+    <label>awakened mandala</label>
+    <description>Violet sacred geometry glows on the Awakened One's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Awakened god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Awakened/Body_T1</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_AwakenedSkin2</defName>
+    <label>awakened mandala</label>
+    <description>Violet sacred geometry glows on the Awakened One's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Awakened god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Awakened/Body_T2</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>Awakened god head marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>Godhead/Awakened/Head_T2</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>53</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_TantricSkin1</defName>
+    <label>serpent marks</label>
+    <description>Glowing rose serpents coil across the Tantric God's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Tantric god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Tantric/Body_T1</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_TantricSkin2</defName>
+    <label>serpent marks</label>
+    <description>Glowing rose serpents coil across the Tantric God's skin.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Tantric god body marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinBody</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Body</workerClass>
+        <texPath>Godhead/Tantric/Body_T2</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>3</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+      <li>
+        <debugLabel>Tantric god head marks</debugLabel>
+        <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
+        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <texPath>Godhead/Tantric/Head_T2</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <baseLayer>53</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GodEye_Compassion</defName>
+    <label>godhead eyes</label>
+    <description>Divine light shines from these eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GodEye_Guardian</defName>
+    <label>godhead eyes</label>
+    <description>Divine light shines from these eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GodEye_Awakened</defName>
+    <label>godhead eyes</label>
+    <description>Divine light shines from these eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GodEye_Machine</defName>
+    <label>godhead eyes</label>
+    <description>Divine light shines from these eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GodEye_MachineCombat</defName>
+    <label>godhead eyes</label>
+    <description>Divine light shines from these eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>VM_GodEye_Tantric</defName>
+    <label>godhead eyes</label>
+    <description>Divine light shines from these eyes.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages><li><becomeVisible>false</becomeVisible></li></stages>
+  </HediffDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Fx_Aegis</defName>
+    <graphicData>
+      <texPath>Godhead/Effects/AegisShimmer</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.15</growthRate>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Fx_Grace</defName>
+    <graphicData>
+      <texPath>Godhead/Effects/SaintsGraceGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.6</solidTime>
+    <fadeOutTime>1.2</fadeOutTime>
+    <growthRate>0.15</growthRate>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Fx_Wall</defName>
+    <graphicData>
+      <texPath>Godhead/Effects/HeavensWallDome</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.2</fadeInTime>
+    <solidTime>1.2</solidTime>
+    <fadeOutTime>1.5</fadeOutTime>
+    <growthRate>0.15</growthRate>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Fx_Nirvana</defName>
+    <graphicData>
+      <texPath>Godhead/Effects/NirvanaRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.2</fadeInTime>
+    <solidTime>0.9</solidTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <growthRate>0.15</growthRate>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisCompassion_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisCompassion_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisGuardian_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisGuardian_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisAwakened_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisAwakened_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisMachine_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisMachine_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_ApotheosisTantric_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/ApotheosisTantric_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Rebuild_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Rebuild_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Phoenix_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Phoenix_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_1</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_1</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_2</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_2</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_3</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_3</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_4</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_4</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_5</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_5</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_6</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_6</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_7</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_7</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>VM_Anim_Nirvana_8</defName>
+    <graphicData>
+      <texPath>Godhead/Anim/Nirvana_8</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.62</solidTime>
+    <fadeOutTime>0.06</fadeOutTime>
+  </FleckDef>
+</Defs>

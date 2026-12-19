@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Sound effects: CC0 (public domain). Sources: "Magic Spell SFX" by JaggedStone and "150 Combat Sound Effects" compiled by untamedpixels, both on OpenGameArt. -->
+  <SoundDef>
+    <defName>VM_Snd_ApotheosisCompassion</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/ApotheosisCompassion</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_ApotheosisGuardian</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/ApotheosisGuardian</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_ApotheosisAwakened</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/ApotheosisAwakened</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_ApotheosisMachine</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/ApotheosisMachine</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_ApotheosisTantric</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/ApotheosisTantric</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_Rebuild</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/Rebuild</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_Phoenix</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/Phoenix</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>VM_Snd_Nirvana</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Godhead/Nirvana</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>
