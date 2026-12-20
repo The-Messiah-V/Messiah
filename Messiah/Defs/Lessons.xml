@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ConceptDef>
+    <defName>VM_Learn_Messiah</defName>
+    <label>The Messiah</label>
+    <priority>50</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Your colony has a Messiah. Colonists feel better near them, and the Messiah can talk people out of a mental break once a day per person (right click them).\n\nOnly one Messiah lives at a time. Anyone else with the Messiah gene waits as an heir.\n\nEverything can be changed in Messiah's mod settings.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>VM_Learn_Devotion</defName>
+    <label>Devotion</label>
+    <priority>45</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Colonists who share the Messiah's faith build devotion over time. They rise from Follower to Devotee, Disciple and Zealot, and each step gives them bonuses.\n\nDevotion drops if they are miserable, stay away from the Messiah too long, or see the Messiah go down.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>VM_Learn_Godhead</defName>
+    <label>Godhead</label>
+    <priority>60</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>The Messiah can become a god.\n\nThe path opens once your followers reach 500 devotion together and at least 3 of them are Zealots. Once it opens it never closes. Then hold the Apotheosis rite with the Chalice in hand.\n\nThere are five gods: Compassionate One, Guardian of Heaven, Awakened One, Machine God and Tantric God. Which ones you can pick depends on how you play.\n\nGodhead needs Royalty and can be turned off in Messiah's mod settings.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>VM_Learn_Grace</defName>
+    <label>Grace</label>
+    <priority>55</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Your Messiah is a god. Their powers run on Grace (Charge for the Machine God), the bar shown on the Messiah. It refills every day from your followers' devotion.\n\nFaith, the highest devotion your flock has ever held, sets the god's stage, from 1 to 10. If devotion stays too low for 15 days, the god slips one stage.</helpText>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>VM_Learn_HolyWar</defName>
+    <label>Holy Wars</label>
+    <priority>50</priority>
+    <needsOpportunity>true</needsOpportunity>
+    <helpText>Now that your Messiah is a god, rival faiths can declare a Holy War. Their champion and his guard come for the Messiah or the Chalice. A Machine God faces a Machine Purge instead.\n\nWin and the defeated faith pays tribute, some of its people convert, and it leaves you alone for a long time.\n\nIf the Chalice is stolen, win it back in time or the godhead falls.</helpText>
+  </ConceptDef>
+
+</Defs>

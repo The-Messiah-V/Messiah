@@ -127,6 +127,8 @@ namespace MessiahGene
 
         public static float Combined() => Followers().Sum(p => p.needs.TryGetNeed(DDefOf.VM_Devotion).CurLevel);
 
+        public static int ZealotCount() => Followers().Count(p => DevotionUtil.NeedOf(p)?.Tier >= 4);
+
         public static int AsparaCount() =>
             PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoCryptosleep.Count(p => p.def.defName == "Aspara" && p.ageTracker.Adult);
 
@@ -248,10 +250,10 @@ namespace MessiahGene
         // ---- hourly ----
         public static void HourTick(int now)
         {
-            if (!G.pathOpen && AsparaCount() >= 3 && Combined() >= 500f)
+            if (!G.pathOpen && ZealotCount() >= 3 && Combined() >= 500f)
             {
                 G.pathOpen = true;
-                Find.LetterStack.ReceiveLetter("The path to godhood", "The faithful have gathered and the Aspara have come. The path to godhood is open to the Messiah.\n\nWith the Chalice in hand, " + MessiahUtil.He(Messiah) + " may hold the Apotheosis rite.", LetterDefOf.PositiveEvent, Messiah);
+                Find.LetterStack.ReceiveLetter("The path to godhood", "The faithful have gathered, and three of them burn as Zealots. The path to godhood is open to the Messiah.\n\nWith the Chalice in hand, " + MessiahUtil.He(Messiah) + " may hold the Apotheosis rite.", LetterDefOf.PositiveEvent, Messiah);
             }
             Pawn m = Messiah;
             if (m != null && G.god == GodType.None)

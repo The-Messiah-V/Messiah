@@ -562,7 +562,7 @@ namespace MessiahGene
                 if (m.Ideo != null) a.ideo?.SetIdeo(m.Ideo);
             }
             FillDevotion(); OpenPath(); Milestones();
-            Log.Message("[Messiah] test setup done: Messiah " + m.LabelShort + ", Aspara " + Godhead.AsparaCount() + ", followers " + Godhead.Followers().Count() + ", devotion " + (int)Godhead.Combined());
+            Log.Message("[Messiah] test setup done: Messiah " + m.LabelShort + ", Zealots " + Godhead.ZealotCount() + ", Aspara " + Godhead.AsparaCount() + ", followers " + Godhead.Followers().Count() + ", devotion " + (int)Godhead.Combined());
         }
 
         [DebugAction("Messiah Godhead", "Self-test: all godheads + abilities", allowedGameStates = AllowedGameStates.PlayingOnMap)]
@@ -875,7 +875,7 @@ namespace MessiahGene
         static void Status()
         {
             var G = GodheadGame.Inst; if (G == null) return;
-            string s = "Enabled " + Godhead.Enabled + ", path " + G.pathOpen + ", god " + G.god + " stage " + G.stage + ", devotion " + (int)Godhead.Combined() + ", Aspara " + Godhead.AsparaCount()
+            string s = "Enabled " + Godhead.Enabled + ", path " + G.pathOpen + ", god " + G.god + " stage " + G.stage + ", devotion " + (int)Godhead.Combined() + ", Zealots " + Godhead.ZealotCount() + ", Aspara " + Godhead.AsparaCount()
                 + "\nScores: " + string.Join(", ", G.scores.Select((v, i) => ((GodType)i) + " " + v.ToString("0")))
                 + "\nVows broken: " + string.Join(", ", G.brokenVows.Select(i => ((GodType)i).ToString()))
                 + "\nCounts: " + string.Join(", ", G.counts.Select(kv => kv.Key + " " + kv.Value))
