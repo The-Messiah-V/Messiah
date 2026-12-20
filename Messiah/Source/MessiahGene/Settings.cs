@@ -171,7 +171,7 @@ namespace MessiahGene
                 fComF(td) = traitsOff.Contains(tn) ? (bc.Item2 >= 0f ? 0f : bc.Item2) : bc.Item2;
             } Set("VM_TornFromSpouse", tornMood, 0f, 10f, 1);
             var mr = DefDatabase<ThoughtDef>.GetNamedSilentFail("VM_MessiahRaped");
-            if (mr?.stages != null && mr.stages.Count >= 2) { mr.stages[0].baseMoodEffect = rapedMoodOutside; mr.stages[1].baseMoodEffect = rapedMoodInside; }
+            if (mr?.stages != null && mr.stages.Count >= 2) { mr.stages[0].baseMoodEffect = rapedMoodOutside; mr.stages[1].baseMoodEffect = rapedMoodInside; if (mr.stages.Count >= 4) { mr.stages[2].baseMoodEffect = rapedMoodOutside * 1.5f; mr.stages[3].baseMoodEffect = rapedMoodInside * 1.5f; } }
 #endif
             var dm = DefDatabase<ThoughtDef>.GetNamedSilentFail("VM_DevotionMood");
             if (dm?.stages != null && dm.stages.Count >= 4)

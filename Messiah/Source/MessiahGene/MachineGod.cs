@@ -346,3 +346,19 @@ namespace MessiahGene
         }
     }
 }
+
+namespace MessiahGene
+{
+    // The archotech forge only shows in the Architect menu while a Machine God of stage 4 or higher lives; the repair cradle while any Machine God lives.
+    [HarmonyLib.HarmonyPatch(typeof(Designator_Build), nameof(Designator_Build.Visible), HarmonyLib.MethodType.Getter)]
+    public static class ArchoForgeHidden
+    {
+        public static void Postfix(Designator_Build __instance, ref bool __result)
+        {
+            if (!__result) return;
+            var d = __instance.PlacingDef as ThingDef;
+            if (d != null && d.defName == "VM_ArchotechForge" && !GodPassives.Is(GodType.Machine, 4)) __result = false;
+            if (d != null && d.defName == "VM_RepairCradle" && !GodPassives.Is(GodType.Machine)) __result = false;   // the cradle only shows once there is a Machine God
+        }
+    }
+}

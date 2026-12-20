@@ -164,12 +164,15 @@ namespace MessiahGene
         static void MessiahRaped(Pawn messiah, Pawn rapist, object props)
         {
             if (!S.rapedMoodEnabled) return;
+            if (messiah.story?.traits?.HasTrait(DefDatabase<TraitDef>.GetNamedSilentFail("Masochist")) == true) return;   // a masochist is not hurt by it
             var def = DefDatabase<ThoughtDef>.GetNamedSilentFail("VM_MessiahRaped"); if (def == null) return;
             bool reverse = fRevese != null && (bool)fRevese.GetValue(props);   // the Messiah was the one penetrating
             bool condom = fCondom != null && (bool)fCondom.GetValue(props);
             var act = fKey?.GetValue(props) as InteractionDef;
             bool inside = !reverse && !condom && HasPenis(rapist) && SexActs.CumInside(act);
-            var t = (Thought_Memory)ThoughtMaker.MakeThought(def, inside ? 1 : 0);
+            bool follower = rapist.Ideo != null && rapist.Ideo == messiah.Ideo;   // an unbeliever is worse (stages 2 and 3)
+            int stage = (inside ? 1 : 0) + (follower || def.stages.Count < 4 ? 0 : 2);
+            var t = (Thought_Memory)ThoughtMaker.MakeThought(def, stage);
             if (messiah.relations != null && messiah.relations.DirectRelationExists(PawnRelationDefOf.Spouse, rapist))
                 t.moodPowerFactor = 0.5f;   // by a spouse: half as bad
             messiah.needs?.mood?.thoughts?.memories?.TryGainMemory(t, rapist);
@@ -204,6 +207,7 @@ namespace MessiahGene
                 Pawn self = fPawn.GetValue(props) as Pawn;
                 Pawn other = fPartner.GetValue(props) as Pawn;
                 if (self == null || other == null || self == other) return;
+                if (self.Dead || other.Dead) return; // corpses: nobody was violated, nothing to give
                 if (!AgeGate.Adult(self) || !AgeGate.Adult(other)) return; // adults only, always
                 bool rape = (bool)fRape.GetValue(props);
                 bool selfIsRapist = rape && fRapist != null && (bool)fRapist.GetValue(props);

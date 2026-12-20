@@ -980,7 +980,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>VM_ArchotechForge</defName>
     <label>archotech forge</label>
-    <description>A forge only the Machine God can work. Archotech parts are built here for the faithful. Requires a Machine God of stage 4 or higher.</description>
+    <description>A forge only the Machine God can work. Archotech parts are built here for the faithful. Requires a Machine God of stage 4 or higher and the microelectronics research (the hi-tech research bench).</description>
     <thingClass>Building_WorkTable</thingClass>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -1021,6 +1021,9 @@
     <hasInteractionCell>true</hasInteractionCell>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Production</designationCategory>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
     <surfaceType>Item</surfaceType>
     <placeWorkers>
       <li>MessiahGene.PlaceWorker_ArchoForge</li>

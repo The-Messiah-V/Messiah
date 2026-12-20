@@ -38,6 +38,8 @@
     <stages>
       <li><label>violated by a follower</label><description>One of my own followers forced themselves on me.</description><baseMoodEffect>-10</baseMoodEffect></li>
       <li><label>violated and defiled</label><description>One of my own followers forced themselves on me and finished inside me.</description><baseMoodEffect>-20</baseMoodEffect></li>
+      <li><label>violated by an unbeliever</label><description>Someone who does not share my faith forced themselves on me.</description><baseMoodEffect>-15</baseMoodEffect></li>
+      <li><label>violated and defiled by an unbeliever</label><description>Someone who does not share my faith forced themselves on me and finished inside me.</description><baseMoodEffect>-30</baseMoodEffect></li>
     </stages>
   </ThoughtDef>
 
