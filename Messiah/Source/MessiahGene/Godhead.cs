@@ -251,7 +251,7 @@ namespace MessiahGene
             if (!G.pathOpen && AsparaCount() >= 3 && Combined() >= 500f)
             {
                 G.pathOpen = true;
-                Find.LetterStack.ReceiveLetter("The path to godhood", "The faithful have gathered and the Aspara have come. The path to godhood is open to the Messiah.\n\nWith the Chalice in hand, he may hold the Apotheosis rite.", LetterDefOf.PositiveEvent, Messiah);
+                Find.LetterStack.ReceiveLetter("The path to godhood", "The faithful have gathered and the Aspara have come. The path to godhood is open to the Messiah.\n\nWith the Chalice in hand, " + MessiahUtil.He(Messiah) + " may hold the Apotheosis rite.", LetterDefOf.PositiveEvent, Messiah);
             }
             Pawn m = Messiah;
             if (m != null && G.god == GodType.None)
