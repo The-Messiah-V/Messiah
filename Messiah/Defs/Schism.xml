@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>VM_FalseMessiah</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>MessiahGene.ThoughtWorker_FalseMessiah</workerClass>
+    <stages>
+      <li>
+        <label>false Messiah</label>
+        <baseOpinionOffset>-100</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_RivalClaim</defName>
+    <workerClass>MessiahGene.ThoughtWorker_RivalClaim</workerClass>
+    <stages>
+      <li>
+        <label>another claims my throne</label>
+        <description>Someone else here claims to be the Messiah. There can only be one.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_TrueMessiah</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the one true Messiah</label>
+        <description>My rival is gone. Heaven has only one throne, and it is mine.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_SchismEnemy</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>follows the false Messiah</label>
+        <baseOpinionOffset>-30</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_SchismBrother</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>stands with my Messiah</label>
+        <baseOpinionOffset>20</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_FailedMiracle</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>failed miracle</label>
+        <description>I laid hands on the sick and nothing happened. Everyone saw.</description>
+        <baseMoodEffect>-15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>VM_FalseProphet</defName>
+    <label>false prophet</label>
+    <description>A vision named another as the true Messiah. Until the next sign, this Messiah's words carry little weight.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.8, 0.5, 0.3)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <SocialImpact>0.5</SocialImpact>
+          <NegotiationAbility>0.5</NegotiationAbility>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>VM_DividedDivinity</defName>
+    <label>divided divinity</label>
+    <description>The light of the Messiah cannot be split. While a rival lives, this Messiah's presence is weakened.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.6, 0.6, 0.9)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <SocialImpact>0.5</SocialImpact>
+          <GlobalLearningFactor>0.75</GlobalLearningFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef>
+    <defName>VM_SabotageDoor</defName>
+    <driverClass>MessiahGene.JobDriver_SabotageDoor</driverClass>
+    <reportString>tampering with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>VM_GiveCup</defName>
+    <driverClass>MessiahGene.JobDriver_GiveCup</driverClass>
+    <reportString>bringing a drink to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>VM_ExodusWhisper</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>plans to leave with</label>
+        <baseOpinionOffset>15</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_ExodusSecret</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>secret plans to leave</label>
+        <description>We've been whispering at night. Soon we'll leave this place and follow the true Messiah somewhere else.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_ExodusLeader</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>gathering followers to leave</label>
+        <description>The faithful are listening. When enough of them are ready, we'll leave and build a colony that knows its true Messiah.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_WantsDead</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>I want them dead</label>
+        <baseOpinionOffset>-60</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>VM_MurderousThoughts</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>thoughts of murder</label>
+        <description>I can't stop picturing the false Messiah dead. Soon I won't be able to hold back.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <MentalStateDef>
+    <defName>VM_ChaliceObsession</defName>
+    <stateClass>MessiahGene.MentalState_ChaliceObsession</stateClass>
+    <label>Chalice obsession</label>
+    <category>Misc</category>
+    <colorInspect>(0.9, 0.6, 0.2)</colorInspect>
+    <minTicksBeforeRecovery>999999999</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>999999999</maxTicksBeforeRecovery>
+    <recoveryMtbDays>99999</recoveryMtbDays>
+    <inCaravanCanDo>false</inCaravanCanDo>
+    <beginLetterLabel>Chalice obsession</beginLetterLabel>
+    <beginLetter>{0} has snapped. [PAWN_pronoun] can't stop staring at the Chalice and won't listen to anyone.</beginLetter>
+    <beginLetterDef>ThreatSmall</beginLetterDef>
+    <baseInspectLine>Mental state: Chalice obsession</baseInspectLine>
+    <recoveryMessage>{0} is no longer obsessed with the Chalice.</recoveryMessage>
+  </MentalStateDef>
+
+</Defs>
