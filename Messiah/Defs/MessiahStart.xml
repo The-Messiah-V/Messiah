@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <XenotypeDef>
+    <defName>VM_MessiahXenotype</defName>
+    <label>Messiah</label>
+    <description>A human who carries the Messiah gene. Faith gathers around them, and one day they may become a god.</description>
+    <descriptionShort>A human who carries the Messiah gene.</descriptionShort>
+    <iconPath>Genes/VM_Messiah</iconPath>
+    <inheritable>false</inheritable>
+    <displayPriority>-100</displayPriority>
+    <genes>
+      <li>VM_Messiah</li>
+    </genes>
+  </XenotypeDef>
+
+  <TraitDef>
+    <defName>VM_MessiahTrait</defName>
+    <commonality>0</commonality>
+    <degreeDatas>
+      <li>
+        <label>messiah</label>
+        <description>{PAWN_nameDef} is the Messiah. The faithful gather around {PAWN_objective}, and one day {PAWN_pronoun} may become a god.</description>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+  <BackstoryDef>
+    <defName>VM_MessiahAdulthood</defName>
+    <title>Messiah</title>
+    <titleShort>Messiah</titleShort>
+    <description>[PAWN_nameDef] woke one day knowing what [PAWN_pronoun] was. Strangers were calmed by [PAWN_possessive] voice, and the faithful began to follow.</description>
+    <slot>Adulthood</slot>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+</Defs>

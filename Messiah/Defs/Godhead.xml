@@ -1397,7 +1397,7 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Machine/Body_T1</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
     </renderNodeProperties>
@@ -1419,13 +1419,13 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Machine/Body_T2</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
       <li>
         <debugLabel>Machine God head skin</debugLabel>
         <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>MessiahGene.PawnRenderNodeWorker_GodSkinHead</workerClass>
         <texPath>Godhead/Machine/Head_T2</texPath>
         <parentTagDef>Head</parentTagDef>
         <baseLayer>53</baseLayer>
@@ -1450,13 +1450,13 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Machine/Body_T3</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
       <li>
         <debugLabel>Machine God head skin</debugLabel>
         <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>MessiahGene.PawnRenderNodeWorker_GodSkinHead</workerClass>
         <texPath>Godhead/Machine/Head_T3</texPath>
         <parentTagDef>Head</parentTagDef>
         <baseLayer>53</baseLayer>
@@ -1479,7 +1479,7 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Compassion/Body_T1</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
     </renderNodeProperties>
@@ -1499,13 +1499,13 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Compassion/Body_T2</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
       <li>
         <debugLabel>Compassion god head marks</debugLabel>
         <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>MessiahGene.PawnRenderNodeWorker_GodSkinHead</workerClass>
         <texPath>Godhead/Compassion/Head_T2</texPath>
         <parentTagDef>Head</parentTagDef>
         <baseLayer>53</baseLayer>
@@ -1528,7 +1528,7 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Guardian/Body_T1</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
     </renderNodeProperties>
@@ -1548,13 +1548,13 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Guardian/Body_T2</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
       <li>
         <debugLabel>Guardian god head marks</debugLabel>
         <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>MessiahGene.PawnRenderNodeWorker_GodSkinHead</workerClass>
         <texPath>Godhead/Guardian/Head_T2</texPath>
         <parentTagDef>Head</parentTagDef>
         <baseLayer>53</baseLayer>
@@ -1577,7 +1577,7 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Awakened/Body_T1</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
     </renderNodeProperties>
@@ -1597,13 +1597,13 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Awakened/Body_T2</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
       <li>
         <debugLabel>Awakened god head marks</debugLabel>
         <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>MessiahGene.PawnRenderNodeWorker_GodSkinHead</workerClass>
         <texPath>Godhead/Awakened/Head_T2</texPath>
         <parentTagDef>Head</parentTagDef>
         <baseLayer>53</baseLayer>
@@ -1626,7 +1626,7 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Tantric/Body_T1</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
     </renderNodeProperties>
@@ -1646,13 +1646,13 @@
         <workerClass>PawnRenderNodeWorker_Body</workerClass>
         <texPath>Godhead/Tantric/Body_T2</texPath>
         <parentTagDef>Body</parentTagDef>
-        <baseLayer>3</baseLayer>
+        <baseLayer>0.2</baseLayer>
         <rotDrawMode>Fresh, Rotting</rotDrawMode>
       </li>
       <li>
         <debugLabel>Tantric god head marks</debugLabel>
         <nodeClass>MessiahGene.PawnRenderNode_GodSkinHead</nodeClass>
-        <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+        <workerClass>MessiahGene.PawnRenderNodeWorker_GodSkinHead</workerClass>
         <texPath>Godhead/Tantric/Head_T2</texPath>
         <parentTagDef>Head</parentTagDef>
         <baseLayer>53</baseLayer>
